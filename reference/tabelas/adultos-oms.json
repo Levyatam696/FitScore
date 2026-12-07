@@ -1,0 +1,121 @@
+{
+  "$schema_version": 2,
+  "id": "adultos-oms",
+  "titulo": "Adultos — IMC, cintura e RCQ (OMS) e RCE",
+  "versao": "1 (2026-12)",
+  "publico": "Adultos a partir de 20 anos",
+  "descricao": "Classifica somente índices antropométricos de adultos com pontos de corte publicados pela Organização Mundial da Saúde (IMC, perímetro da cintura, razão cintura-quadril) e o limite de 0,5 da razão cintura-estatura. Os demais testes físicos são registrados e acompanhados ao longo do tempo, SEM classificação: o FitScore não adota normas de aptidão física para adultos.",
+  "fonte": {
+    "citacao": "WORLD HEALTH ORGANIZATION. Waist circumference and waist-hip ratio: report of a WHO expert consultation, Geneva, 8-11 December 2008. Geneva: WHO, 2011. ISBN 978-92-4-150149-1. | WORLD HEALTH ORGANIZATION. Classificação do IMC de adultos (WHO, 1995; Nutrition Landscape Information System). | ASHWELL, M.; GIBSON, S. Waist-to-height ratio as an indicator of 'early health risk'. BMJ Open, v. 6, n. 3, e010159, 2016.",
+    "referencias": [
+      {
+        "itens": ["imc"],
+        "citacao": "WHO. Physical status: the use and interpretation of anthropometry. Technical Report Series 854. Geneva: WHO, 1995 — classificação reproduzida pelo Nutrition Landscape Information System (NLiS) da OMS.",
+        "url": "https://apps.who.int/nutrition/landscape/help.aspx?helpid=420",
+        "trecho": "BMI <18.5: underweight; BMI 18.5–24.9: normal weight; BMI ≥25.0: overweight; BMI ≥30.0: obesity. The values for body mass index (BMI) are age-independent for adult populations, and are the same for both genders.",
+        "complemento": "Fact sheet 'Obesity and overweight' (OMS): para adultos, sobrepeso é IMC ≥ 25 e obesidade IMC ≥ 30; de 5 a 19 anos a OMS usa o IMC-para-idade (escore z), por isso este protocolo começa aos 20 anos.",
+        "url_complemento": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"
+      },
+      {
+        "itens": ["perimetro_cintura", "rcq"],
+        "citacao": "WHO. Waist circumference and waist-hip ratio: report of a WHO expert consultation. Geneva, 8-11 December 2008 (publicado em 2011). Tabela de pontos de corte por sexo e risco de complicações metabólicas.",
+        "url": "https://www.who.int/publications/i/item/9789241501491",
+        "trecho": "Perímetro da cintura: > 94 cm (homens) e > 80 cm (mulheres) = risco aumentado; > 102 cm (homens) e > 88 cm (mulheres) = risco substancialmente aumentado. Razão cintura-quadril: ≥ 0,90 (homens) e ≥ 0,85 (mulheres) = risco substancialmente aumentado.",
+        "verificacao": "Valores conferidos em 06/12/2026 pelo índice de busca do documento oficial e por reproduções secundárias; o PDF da OMS não pôde ser baixado no ambiente de desenvolvimento. Recomenda-se conferir a tabela no documento original antes do uso clínico."
+      },
+      {
+        "itens": ["rce"],
+        "citacao": "ASHWELL, M.; GIBSON, S. Waist-to-height ratio as an indicator of 'early health risk': simpler and more predictive than using a 'matrix' based on BMI and waist circumference. BMJ Open, v. 6, n. 3, e010159, 2016.",
+        "url": "https://bmjopen.bmj.com/content/6/3/e010159",
+        "trecho": "Limite de 0,5 ('keep your waist to less than half your height'): RCE ≥ 0,5 indica risco precoce à saúde."
+      }
+    ],
+    "data_acesso": "2026-12-06"
+  },
+  "faixa_etaria": {
+    "min": 20,
+    "max": 120,
+    "observacao": "As fontes tratam de adultos e não definem limite superior de idade; o FitScore não aplica critérios específicos para pessoas idosas (não implementados)."
+  },
+  "sugerir_por_idade": true,
+  "itens": [
+    "massa_corporal", "estatura", "envergadura", "perimetro_cintura", "perimetro_quadril", "perimetro_braco",
+    "perimetro_coxa", "perimetro_panturrilha", "frequencia_cardiaca_repouso", "imc", "rce", "rcq",
+    "sentar_alcancar", "preensao_manual", "abdominais", "flexao_bracos", "prancha",
+    "salto_horizontal", "salto_vertical", "medicine_ball", "corrida_20m", "quadrado", "corrida_6min"
+  ],
+  "ordem_aplicacao": {
+    "fonte": "Agrupamento sugerido pelo FitScore (por tipo de medida/capacidade). Não é uma recomendação científica de ordem de aplicação.",
+    "introducao": "Registre só o que for avaliado: os itens que não fizerem parte desta avaliação podem ser desmarcados ao criá-la. As medidas corporais vêm primeiro, antes de esforço físico.",
+    "dias": [
+      { "dia": 1, "titulo": "Medidas", "itens": ["massa_corporal", "estatura", "envergadura", "perimetro_cintura", "perimetro_quadril", "perimetro_braco", "perimetro_coxa", "perimetro_panturrilha", "frequencia_cardiaca_repouso"] },
+      { "dia": 2, "titulo": "Flexibilidade e força", "itens": ["sentar_alcancar", "preensao_manual", "abdominais", "flexao_bracos", "prancha"] },
+      { "dia": 3, "titulo": "Potência, velocidade e agilidade", "itens": ["salto_horizontal", "salto_vertical", "medicine_ball", "corrida_20m", "quadrado"] },
+      { "dia": 4, "titulo": "Cardiorrespiratório", "itens": ["corrida_6min"] }
+    ]
+  },
+  "faixas": {
+    "imc": {
+      "nome": "Índice de Massa Corporal (IMC)",
+      "fonte": "OMS (1995), via NLiS; fact sheet 'Obesity and overweight'",
+      "por_sexo": false,
+      "faixas": {
+        "todos": [
+          { "codigo": "baixo_peso", "rotulo": "Baixo peso", "nivel": "atencao" },
+          { "codigo": "peso_normal", "rotulo": "Peso normal", "nivel": "adequado", "a_partir_de": 18.5, "inclusivo": true },
+          { "codigo": "sobrepeso", "rotulo": "Sobrepeso", "nivel": "atencao", "a_partir_de": 25.0, "inclusivo": true },
+          { "codigo": "obesidade", "rotulo": "Obesidade", "nivel": "alerta", "a_partir_de": 30.0, "inclusivo": true }
+        ]
+      }
+    },
+    "perimetro_cintura": {
+      "nome": "Perímetro da cintura",
+      "fonte": "OMS (2008/2011), relatório sobre perímetro da cintura e razão cintura-quadril",
+      "por_sexo": true,
+      "faixas": {
+        "M": [
+          { "codigo": "abaixo_do_corte", "rotulo": "Abaixo dos pontos de corte", "nivel": "adequado" },
+          { "codigo": "risco_aumentado", "rotulo": "Risco aumentado de complicações metabólicas", "nivel": "atencao", "a_partir_de": 94.0, "inclusivo": false },
+          { "codigo": "risco_substancialmente_aumentado", "rotulo": "Risco substancialmente aumentado de complicações metabólicas", "nivel": "alerta", "a_partir_de": 102.0, "inclusivo": false }
+        ],
+        "F": [
+          { "codigo": "abaixo_do_corte", "rotulo": "Abaixo dos pontos de corte", "nivel": "adequado" },
+          { "codigo": "risco_aumentado", "rotulo": "Risco aumentado de complicações metabólicas", "nivel": "atencao", "a_partir_de": 80.0, "inclusivo": false },
+          { "codigo": "risco_substancialmente_aumentado", "rotulo": "Risco substancialmente aumentado de complicações metabólicas", "nivel": "alerta", "a_partir_de": 88.0, "inclusivo": false }
+        ]
+      }
+    },
+    "rcq": {
+      "nome": "Razão cintura-quadril (RCQ)",
+      "fonte": "OMS (2008/2011), relatório sobre perímetro da cintura e razão cintura-quadril",
+      "por_sexo": true,
+      "faixas": {
+        "M": [
+          { "codigo": "abaixo_do_corte", "rotulo": "Abaixo do ponto de corte", "nivel": "adequado" },
+          { "codigo": "risco_substancialmente_aumentado", "rotulo": "Risco substancialmente aumentado de complicações metabólicas", "nivel": "alerta", "a_partir_de": 0.90, "inclusivo": true }
+        ],
+        "F": [
+          { "codigo": "abaixo_do_corte", "rotulo": "Abaixo do ponto de corte", "nivel": "adequado" },
+          { "codigo": "risco_substancialmente_aumentado", "rotulo": "Risco substancialmente aumentado de complicações metabólicas", "nivel": "alerta", "a_partir_de": 0.85, "inclusivo": true }
+        ]
+      }
+    },
+    "rce": {
+      "nome": "Razão cintura-estatura (RCE)",
+      "fonte": "Ashwell & Gibson (2016), BMJ Open 6:e010159",
+      "por_sexo": false,
+      "faixas": {
+        "todos": [
+          { "codigo": "abaixo_de_0_5", "rotulo": "Abaixo de 0,5", "nivel": "adequado" },
+          { "codigo": "risco_precoce", "rotulo": "Risco precoce à saúde (RCE ≥ 0,5)", "nivel": "atencao", "a_partir_de": 0.5, "inclusivo": true }
+        ]
+      }
+    }
+  },
+  "notas": [
+    "Os pontos de corte são de triagem populacional, não de diagnóstico individual.",
+    "Nenhum teste de aptidão física (força, flexibilidade, resistência, velocidade, agilidade, cardiorrespiratório) é classificado neste protocolo: o FitScore não encontrou/adotou normas verificadas para adultos e não as inventa. Os resultados ficam registrados e podem ser comparados entre avaliações da mesma pessoa.",
+    "Os valores são arredondados à precisão do catálogo (IMC: 1 casa; RCE e RCQ: 2 casas) antes da comparação com os pontos de corte.",
+    "As subdivisões da obesidade (classes I a III) e a magreza (IMC < 17) não foram implementadas."
+  ]
+}

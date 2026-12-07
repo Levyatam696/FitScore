@@ -1,0 +1,95 @@
+# Operação e produção
+
+> O projeto **não foi publicado**. Este guia descreve o que é necessário para colocá-lo em uso real.
+
+## Checklist para produção
+
+- [ ] **HTTPS obrigatório** (certificado válido). Sem HTTPS, senhas trafegam abertas e o navegador não ativa o
+      service worker (modo offline) fora de `localhost`.
+- [ ] `FITSCORE_AMBIENTE=producao` — exige chave, desliga `/api/docs` e CORS, ativa HSTS.
+- [ ] `FITSCORE_SECRET_KEY` com 32+ caracteres aleatórios, guardada fora do repositório
+      (`python -c "import secrets; print(secrets.token_urlsafe(48))"`). Trocar a chave encerra todas as sessões.
+- [ ] Banco: SQLite serve bem para **uma escola / um servidor**. Para vários servidores ou muitos usuários
+      simultâneos, use PostgreSQL (abaixo).
+- [ ] Backups automáticos ativos **e** cópia periódica para fora do servidor, criptografada; testar restauração
+      (`app.cli restaurar`, abaixo).
+- [ ] Criar o administrador com `python -m app.cli criar-admin` (não deixar `FITSCORE_ADMIN_SENHA` no ambiente).
+- [ ] **Não** rodar `app.cli demo` no banco de produção.
+- [ ] Rodar `scripts\testes.ps1` antes de cada atualização.
+- [ ] Responsabilidades LGPD da instituição ([seguranca-e-lgpd.md](seguranca-e-lgpd.md)).
+
+## Execução
+
+```bash
+cd frontend && npm ci && npm run build          # gera frontend/dist
+cd ../backend && pip install -r requirements.txt
+uvicorn app.main:get_app --factory --host 127.0.0.1 --port 8000 --proxy-headers
+```
+
+Coloque um proxy reverso com HTTPS (Caddy, Nginx, IIS) na frente, encaminhando tudo para a porta 8000. Exemplo Caddy:
+
+```
+fitscore.escola.exemplo.br {
+    reverse_proxy 127.0.0.1:8000
+}
+```
+
+No Windows Server, o Uvicorn pode ser registrado como serviço (ex.: NSSM) chamando `scripts\iniciar.ps1`.
+
+Um único processo é suficiente para uma escola. Para mais processos (`--workers N`) use PostgreSQL: o SQLite aceita
+um escritor por vez.
+
+### Uso na rede local (sem internet)
+
+`scripts\iniciar.ps1 -Rede` aceita conexões de outros aparelhos da rede. Para o modo offline funcionar nesses aparelhos
+é necessário HTTPS (certificado da rede interna) — sem ele o app funciona apenas online. Alternativa: cada professor
+usa o app pelo endereço público com HTTPS e trabalha offline na quadra.
+
+## Backups (SQLite)
+
+- Automático: a cada hora o servidor verifica se a última cópia tem mais de 24 h; se tiver, cria
+  `data/backups/fitscore-AAAAMMDD-HHMMSS.db` com a API de backup do SQLite (consistente com o banco em uso),
+  confere `PRAGMA integrity_check` e mantém as 14 mais recentes (`FITSCORE_BACKUP_RETENCAO`).
+- Manual: *Administração → Sistema → Criar cópia agora* ou `python -m app.cli backup`. Listar: `python -m app.cli backups`.
+- Antes de aplicar migrações num banco existente, o servidor guarda `data/backups/pre-migracao-*.db`.
+- **Restaurar** (com o servidor **parado**):
+
+  ```powershell
+  cd backend
+  .\.venv\Scripts\python.exe -m app.cli restaurar ..\data\backups\fitscore-AAAAMMDD-HHMMSS.db --confirmar
+  ```
+
+  O comando confere a integridade da cópia e se ela é mesmo um banco do FitScore, guarda o banco atual em
+  `data/backups/pre-restauracao-*.db` (para desfazer, restaure essa cópia), copia o backup e aplica as migrações
+  pendentes (uma cópia antiga é levada à estrutura atual). Em seguida ajusta a sincronização para que os aparelhos
+  **voltem ao ponto restaurado**: todos os registros são reenviados a eles no estado do backup, e os criados depois do
+  backup recebem marca de eliminação (somem dos aparelhos). Alterações que ainda estavam na fila de um aparelho são
+  enviadas normalmente; se partirem de uma versão posterior ao backup, aparecem como conflito para o usuário decidir.
+- **Teste a restauração** periodicamente numa cópia (ex.: `FITSCORE_DATABASE_URL` apontando para outro arquivo).
+
+## PostgreSQL
+
+Preparado, **não testado** nesta entrega (os testes usam SQLite):
+
+1. `pip install "psycopg[binary]"`
+2. `FITSCORE_DATABASE_URL=postgresql+psycopg://fitscore:SENHA@host:5432/fitscore`
+3. `python -m app.cli migrar` (ou simplesmente iniciar o servidor) cria as tabelas pelas migrações.
+4. Backup e restauração com as ferramentas do PostgreSQL (`pg_dump -Fc fitscore > fitscore.dump` /
+   `pg_restore`); o backup interno é só para SQLite.
+
+Recomenda-se rodar a suíte de testes apontando para um PostgreSQL de teste antes de adotar.
+
+## Atualizações
+
+- **Tabelas de referência:** editar `reference/` — sem reiniciar ([atualizar-tabelas.md](atualizar-tabelas.md)).
+- **Aplicativo:** `npm run build` e reiniciar o servidor. Os navegadores mostram o aviso "Nova versão do FitScore disponível" com o botão "Atualizar";
+  dados locais e fila são preservados.
+- **Estrutura do banco:** migrações versionadas (Alembic, `backend/migrations/versions/`). O servidor aplica as
+  pendentes ao iniciar (com cópia de segurança antes); também é possível aplicar à parte com
+  `python -m app.cli migrar` e conferir com `python -m app.cli situacao`. Ver [banco-de-dados.md](banco-de-dados.md).
+
+## Monitoramento
+
+- `GET /api/saude` → `{"status":"ok","referencia":"<hash>","erro_referencia":null}` (para verificador de disponibilidade).
+- *Administração → Sistema*: tabela ativa, erros de recarga, backups.
+- *Administração → Auditoria*: acessos, falhas de login, exportações, eliminações.

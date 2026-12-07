@@ -1,0 +1,27 @@
+[project]
+name = "fitscore-backend"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning:reportlab.*", "ignore:Using `httpx`"]
+
+# Análise estática (ferramenta só de desenvolvimento: `python -m ruff check .`).
+[tool.ruff]
+line-length = 145
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "S", "RUF"]
+ignore = [
+  "B008",                       # Depends(...) em parâmetros é o padrão do FastAPI
+  "RUF001", "RUF002", "RUF003", # travessão (–) em textos em português é intencional
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # assert e senhas de teste
+"scripts/**" = ["S105", "S106"]

@@ -1,0 +1,36 @@
+{
+  "$schema_version": 2,
+  "id": "registro-livre",
+  "titulo": "Registro livre (sem classificação)",
+  "versao": "1 (2026-12)",
+  "publico": "Qualquer idade — atletas, clientes, pacientes ou faixas etárias sem protocolo de classificação",
+  "descricao": "Registra medidas e testes, calcula os índices (IMC, RCE, RCQ) e acompanha a evolução da pessoa ao longo do tempo, sem comparar os resultados com tabelas de referência.",
+  "fonte": {
+    "citacao": "Sem tabela de referência: nenhum resultado é classificado neste protocolo."
+  },
+  "faixa_etaria": {
+    "min": 0,
+    "max": 120,
+    "observacao": "Sem classificação, a idade só é registrada."
+  },
+  "uso_geral": true,
+  "itens": [
+    "massa_corporal", "estatura", "envergadura", "perimetro_cintura", "perimetro_quadril", "perimetro_braco",
+    "perimetro_coxa", "perimetro_panturrilha", "frequencia_cardiaca_repouso", "imc", "rce", "rcq",
+    "sentar_alcancar", "preensao_manual", "abdominais", "flexao_bracos", "prancha",
+    "salto_horizontal", "salto_vertical", "medicine_ball", "corrida_20m", "quadrado", "corrida_6min"
+  ],
+  "ordem_aplicacao": {
+    "fonte": "Agrupamento sugerido pelo FitScore (por tipo de medida/capacidade). Não é uma recomendação científica de ordem de aplicação.",
+    "introducao": "Registre só o que for avaliado: os itens que não fizerem parte desta avaliação podem ser desmarcados ao criá-la.",
+    "dias": [
+      { "dia": 1, "titulo": "Medidas", "itens": ["massa_corporal", "estatura", "envergadura", "perimetro_cintura", "perimetro_quadril", "perimetro_braco", "perimetro_coxa", "perimetro_panturrilha", "frequencia_cardiaca_repouso"] },
+      { "dia": 2, "titulo": "Flexibilidade e força", "itens": ["sentar_alcancar", "preensao_manual", "abdominais", "flexao_bracos", "prancha"] },
+      { "dia": 3, "titulo": "Potência, velocidade e agilidade", "itens": ["salto_horizontal", "salto_vertical", "medicine_ball", "corrida_20m", "quadrado"] },
+      { "dia": 4, "titulo": "Cardiorrespiratório", "itens": ["corrida_6min"] }
+    ]
+  },
+  "notas": [
+    "Útil quando a pessoa está fora da faixa etária dos protocolos com classificação (por exemplo, 18 e 19 anos: o PROESP-Br vai até 17 e o protocolo de adultos começa aos 20) ou quando o avaliador usa critérios próprios."
+  ]
+}

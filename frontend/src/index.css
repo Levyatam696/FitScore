@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* ==========================================================================================
+   FitScore — sistema de design
+   Paleta 60/30/10: Pure Black #050505 (fundo) · Dark Surface #141414 (superfícies) · Blood Red #E10620 (destaque).
+   Todas as cores da interface vêm destes tokens. As classes utilitárias (bg-superficie, text-tinta, ring-borda…)
+   leem variáveis CSS, então um contêiner pode redefinir os tokens: é o que faz `.tema-claro` (folha do relatório,
+   que é um documento para imprimir em papel branco).
+   ========================================================================================== */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* 60 — estrutura */
+  --color-fundo: #050505;
+  /* 30 — superfícies (cartões, painéis, modais, tabelas) e suas variações de profundidade */
+  --color-superficie: #141414;
+  --color-elevada: #1b1b1b;   /* camada sobre a superfície: hover, cabeçalhos de tabela, blocos internos */
+  --color-afundada: #0b0b0b;  /* campos de formulário e poços dentro de cartões */
+  --color-borda: #232323;
+  --color-borda-forte: #303030;
+
+  /* 10 — Blood Red e derivados (só para estados) */
+  --color-marca: #e10620;
+  --color-marca-hover: #f2152f;
+  --color-marca-ativo: #b9041a;
+  --color-marca-texto: #ff3b4f;  /* vermelho clareado para texto pequeno sobre fundo escuro (contraste ≥ 4,5:1) */
+
+  /* Texto */
+  --color-tinta: #f4f4f5;
+  --color-tinta-suave: #a3a3a8;
+  --color-tinta-fraca: #858589;
+
+  /* Estados semânticos (classificações e avisos) — distintos do vermelho da marca */
+  --color-sucesso: #34d399;
+  --color-aviso: #f5b83d;
+  --color-perigo: #fb7185;
+  --color-info: #7cabff;
+
+  /* Escala de desempenho (fraco → excelência) */
+  --color-d-fraco: #fb7185;
+  --color-d-razoavel: #f5b83d;
+  --color-d-bom: #a3e635;
+  --color-d-muito-bom: #2dd4bf;
+  --color-d-excelencia: #8b93ff;
+
+  /* Gráficos */
+  --color-grafico-grade: #1f1f1f;
+  --color-grafico-eixo: #858589;
+
+  /* Raios: moderados, consistentes */
+  --radius-cartao: 14px;
+  --radius-controle: 10px;
+
+  /* Sombras: sutis — contorno de 1 px quase invisível + profundidade */
+  --shadow-cartao: 0 0 0 1px rgb(255 255 255 / 0.045), 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-cartao-hover: 0 0 0 1px rgb(255 255 255 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.8);
+  --shadow-flutuante: 0 0 0 1px rgb(255 255 255 / 0.07), 0 24px 48px -12px rgb(0 0 0 / 0.85);
+  --shadow-botao: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.4);
+
+  --ease-suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-brilho: brilho 1.6s ease-in-out infinite;
+  @keyframes brilho { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+}
+
+/* Documento claro (folha do relatório na tela e na impressão). */
+.tema-claro {
+  --color-fundo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-elevada: #f5f5f6;
+  --color-afundada: #f4f4f5;
+  --color-borda: #e4e4e7;
+  --color-borda-forte: #d4d4d8;
+  --color-marca-texto: #b9041a;
+  --color-tinta: #111113;
+  --color-tinta-suave: #4b4b52;
+  --color-tinta-fraca: #6b6b72;
+  --color-sucesso: #047857;
+  --color-aviso: #b45309;
+  --color-perigo: #be123c;
+  --color-info: #1d4ed8;
+  --color-d-fraco: #be123c;
+  --color-d-razoavel: #b45309;
+  --color-d-bom: #4d7c0f;
+  --color-d-muito-bom: #0f766e;
+  --color-d-excelencia: #4338ca;
+  --shadow-cartao: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.06);
+  color: var(--color-tinta);
+  color-scheme: light;
+}
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { -webkit-text-size-adjust: 100%; background: var(--color-fundo); }
+  body {
+    @apply bg-fundo text-tinta antialiased;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  ::selection { background: rgb(225 6 32 / 0.35); color: #fff; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-marca; }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type='number'] { -moz-appearance: textfield; }
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator { filter: invert(0.7); cursor: pointer; }
+  .tema-claro input[type='date']::-webkit-calendar-picker-indicator { filter: none; }
+  select option { background: var(--color-superficie); color: var(--color-tinta); }
+  /* Barras de rolagem discretas */
+  * { scrollbar-width: thin; scrollbar-color: #2c2c2c transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #2c2c2c; border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; background-clip: padding-box; border: 3px solid transparent; }
+}
+
+@layer components {
+  /* Superfície padrão */
+  .cartao { @apply rounded-[var(--radius-cartao)] bg-superficie shadow-cartao; }
+  .cartao-interativo { @apply transition-[box-shadow,background-color,transform] duration-200 ease-suave hover:bg-[#171717] hover:shadow-cartao-hover; }
+
+  /* Rótulos e títulos de seção */
+  .rotulo { @apply mb-1.5 block text-[13px] font-medium text-tinta-suave; }
+  .sobrescrito { @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-tinta-fraca; }
+
+  /* Campos */
+  .campo {
+    @apply block w-full rounded-[var(--radius-controle)] bg-afundada px-3.5 py-2.5 text-[15px] text-tinta ring-1 ring-inset ring-borda-forte
+      transition-[box-shadow,background-color] duration-150 placeholder:text-tinta-fraca/80
+      hover:ring-[#3d3d3d] focus:bg-[#0e0e0e] focus:outline-none focus:ring-marca/70 focus:shadow-[0_0_0_4px_rgb(225_6_32/0.12)]
+      disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:ring-borda-forte;
+  }
+  .campo-erro { @apply ring-perigo/70 hover:ring-perigo focus:ring-perigo focus:shadow-[0_0_0_4px_rgb(251_113_133/0.12)]; }
+
+  /* Tabelas */
+  .tabela { @apply w-full text-sm; }
+  .tabela thead { @apply bg-elevada/60 text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-tinta-fraca; }
+  .tabela th { @apply px-4 py-3 font-semibold; }
+  .tabela td { @apply px-4 py-3; }
+  .tabela tbody tr { @apply border-t border-borda transition-colors duration-150; }
+  .tabela tbody tr:hover { @apply bg-white/[0.018]; }
+
+  /* Números */
+  .num { font-variant-numeric: tabular-nums; }
+  .numero-destaque { @apply font-semibold tracking-[-0.03em] text-tinta tabular-nums; }
+
+  /* Esqueleto de carregamento */
+  .esqueleto {
+    @apply rounded-md;
+    background: linear-gradient(90deg, #161616 25%, #202020 37%, #161616 63%);
+    background-size: 400% 100%;
+    animation: var(--animate-brilho);
+  }
+}
+
+/* Impressão do relatório (RF33): só o documento, em A4 */
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { background: #fff !important; }
+  .sem-impressao { display: none !important; }
+  .folha {
+  --color-fundo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-elevada: #f5f5f6;
+  --color-afundada: #f4f4f5;
+  --color-borda: #e4e4e7;
+  --color-borda-forte: #d4d4d8;
+  --color-marca-texto: #b9041a;
+  --color-tinta: #111113;
+  --color-tinta-suave: #4b4b52;
+  --color-tinta-fraca: #6b6b72;
+  --color-sucesso: #047857;
+  --color-aviso: #b45309;
+  --color-perigo: #be123c;
+  --color-info: #1d4ed8;
+  --color-d-fraco: #be123c;
+  --color-d-razoavel: #b45309;
+  --color-d-bom: #4d7c0f;
+  --color-d-muito-bom: #0f766e;
+  --color-d-excelencia: #4338ca;
+  --shadow-cartao: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.06);
+  color: var(--color-tinta);
+  color-scheme: light;
+  }
+  .folha { box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .quebra-evitar { break-inside: avoid; }
+  .folha h2 { break-after: avoid; page-break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+@keyframes gaveta { from { transform: translateX(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animar-gaveta { animation: gaveta 0.26s var(--ease-suave) both; }
+@keyframes deslizar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes surgir { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+.animar-entrada { animation: entrar 0.32s var(--ease-suave) both; }
+.animar-surgir { animation: surgir 0.24s var(--ease-suave) both; }
+/* Entrada escalonada de grupos de cartões (nth-child até 8) */
+.escalonar > * { animation: entrar 0.4s var(--ease-suave) both; min-width: 0; }
+.escalonar > *:nth-child(2) { animation-delay: 40ms; }
+.escalonar > *:nth-child(3) { animation-delay: 80ms; }
+.escalonar > *:nth-child(4) { animation-delay: 120ms; }
+.escalonar > *:nth-child(5) { animation-delay: 160ms; }
+.escalonar > *:nth-child(6) { animation-delay: 200ms; }
+.escalonar > *:nth-child(n + 7) { animation-delay: 240ms; }
+@media (prefers-reduced-motion: reduce) {
+  .animar-entrada, .animar-surgir, .animar-gaveta, .escalonar > * { animation: none; }
+  .esqueleto { animation: none; }
+}
+
+/* Diálogos nativos */
+dialog::backdrop { background: rgb(0 0 0 / 0.72); backdrop-filter: blur(3px); }
+dialog[open] { animation: surgir 0.2s var(--ease-suave) both; }
+
+/* Toasts (sonner) no mesmo sistema */
+[data-sonner-toaster] [data-sonner-toast] {
+  --normal-bg: #161616;
+  --normal-border: #2a2a2a;
+  --normal-text: var(--color-tinta);
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-flutuante) !important;
+  font-family: var(--font-sans);
+}
+[data-sonner-toaster] [data-sonner-toast] [data-button] { background: var(--color-marca) !important; color: #fff !important; border-radius: 8px !important; font-weight: 600; }

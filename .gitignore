@@ -1,0 +1,33 @@
+# Ferramentas locais (Node portátil, navegadores do Playwright)
+.tools/
+
+# Dados, segredos e cópias de segurança — NUNCA versionar (contêm dados pessoais de alunos)
+data/
+.env
+*.env.local
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Editores / sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

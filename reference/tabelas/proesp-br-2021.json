@@ -1,0 +1,1427 @@
+{
+  "$schema_version": 1,
+  "id": "proesp-br-2021",
+  "titulo": "PROESP-Br — Manual de medidas, testes e avaliações",
+  "versao": "5ª edição (Versão 2021)",
+  "fonte": {
+    "citacao": "GAYA, A. R.; GAYA, A.; PEDRETTI, A.; MELLO, J. Projeto Esporte Brasil: Manual de medidas, testes e avaliações. 5. ed. Porto Alegre: Universidade Federal do Rio Grande do Sul, 2021. E-book. ISBN 978-65-86232-70-7.",
+    "isbn": "978-65-86232-70-7",
+    "url": "https://lume.ufrgs.br/handle/10183/217804",
+    "url_pdf": "https://lume.ufrgs.br/bitstream/handle/10183/217804/001122489.pdf",
+    "data_acesso": "2026-12-06",
+    "metodo_transcricao": "Extração automática da camada de texto do PDF oficial (sem OCR) seguida de verificação de consistência (ordem crescente das faixas, cobertura de 6 a 17 anos, ambos os sexos).",
+    "paginas": {
+      "saude": "18-24",
+      "desempenho": "25-32",
+      "ordem_aplicacao": "34",
+      "procedimentos": "7-16"
+    }
+  },
+  "faixa_etaria": {
+    "min": 6,
+    "max": 17,
+    "observacao": "As normas do manual cobrem apenas crianças e adolescentes de 6 a 17 anos. Fora dessa faixa o FitScore não classifica."
+  },
+  "saude": {
+    "rotulos": {
+      "saudavel": "Zona saudável",
+      "risco": "Zona de risco à saúde"
+    },
+    "regra_igualdade": "saudavel",
+    "observacao_regra_igualdade": "O manual define 'acima'/'abaixo' do ponto de corte sem tratar o valor exatamente igual ao corte (exceto na RCE, onde 0,50 é saudável). O FitScore adota a mesma convenção da RCE para todos os critérios: valor igual ao corte = Zona saudável. Configurável em 'regra_igualdade'.",
+    "criterios": {
+      "imc": {
+        "nome": "IMC (estimativa de excesso de peso)",
+        "risco_quando": "acima",
+        "fonte": "p. 18 — Bergmann (2009)",
+        "cortes": {
+          "M": {
+            "6": 17.7,
+            "7": 17.8,
+            "8": 19.2,
+            "9": 19.3,
+            "10": 20.7,
+            "11": 22.1,
+            "12": 22.2,
+            "13": 22.0,
+            "14": 22.2,
+            "15": 23.0,
+            "16": 24.0,
+            "17": 25.4
+          },
+          "F": {
+            "6": 17.0,
+            "7": 17.1,
+            "8": 18.2,
+            "9": 19.1,
+            "10": 20.9,
+            "11": 22.3,
+            "12": 22.6,
+            "13": 22.0,
+            "14": 22.0,
+            "15": 22.4,
+            "16": 24.0,
+            "17": 24.0
+          }
+        }
+      },
+      "rce": {
+        "nome": "Razão cintura-estatura (gordura visceral)",
+        "risco_quando": "acima",
+        "fonte": "p. 20 — Ashwell e Hsieh (2005)",
+        "cortes": {
+          "M": {
+            "6": 0.5,
+            "7": 0.5,
+            "8": 0.5,
+            "9": 0.5,
+            "10": 0.5,
+            "11": 0.5,
+            "12": 0.5,
+            "13": 0.5,
+            "14": 0.5,
+            "15": 0.5,
+            "16": 0.5,
+            "17": 0.5
+          },
+          "F": {
+            "6": 0.5,
+            "7": 0.5,
+            "8": 0.5,
+            "9": 0.5,
+            "10": 0.5,
+            "11": 0.5,
+            "12": 0.5,
+            "13": 0.5,
+            "14": 0.5,
+            "15": 0.5,
+            "16": 0.5,
+            "17": 0.5
+          }
+        }
+      },
+      "corrida_6min": {
+        "nome": "Aptidão cardiorrespiratória",
+        "risco_quando": "abaixo",
+        "fonte": "p. 19 — Bergmann (2009); Lorenzi (2006)",
+        "cortes": {
+          "M": {
+            "6": 675.0,
+            "7": 730.0,
+            "8": 768.0,
+            "9": 820.0,
+            "10": 856.0,
+            "11": 930.0,
+            "12": 966.0,
+            "13": 995.0,
+            "14": 1060.0,
+            "15": 1130.0,
+            "16": 1190.0,
+            "17": 1190.0
+          },
+          "F": {
+            "6": 630.0,
+            "7": 683.0,
+            "8": 715.0,
+            "9": 745.0,
+            "10": 790.0,
+            "11": 840.0,
+            "12": 900.0,
+            "13": 940.0,
+            "14": 985.0,
+            "15": 1005.0,
+            "16": 1070.0,
+            "17": 1110.0
+          }
+        }
+      },
+      "sentar_alcancar": {
+        "nome": "Flexibilidade",
+        "risco_quando": "abaixo",
+        "fonte": "p. 21 — Lemos (2012)",
+        "cortes": {
+          "M": {
+            "6": 29.0,
+            "7": 29.0,
+            "8": 32.5,
+            "9": 29.0,
+            "10": 29.5,
+            "11": 29.5,
+            "12": 29.5,
+            "13": 26.5,
+            "14": 30.5,
+            "15": 31.0,
+            "16": 34.5,
+            "17": 34.0
+          },
+          "F": {
+            "6": 40.5,
+            "7": 40.5,
+            "8": 39.5,
+            "9": 35.0,
+            "10": 36.5,
+            "11": 34.5,
+            "12": 39.5,
+            "13": 38.5,
+            "14": 38.5,
+            "15": 38.5,
+            "16": 39.5,
+            "17": 39.5
+          }
+        }
+      },
+      "abdominais": {
+        "nome": "Resistência abdominal",
+        "risco_quando": "abaixo",
+        "fonte": "p. 22 — Lemos (2012)",
+        "cortes": {
+          "M": {
+            "6": 18.0,
+            "7": 18.0,
+            "8": 24.0,
+            "9": 26.0,
+            "10": 31.0,
+            "11": 37.0,
+            "12": 41.0,
+            "13": 42.0,
+            "14": 43.0,
+            "15": 45.0,
+            "16": 46.0,
+            "17": 47.0
+          },
+          "F": {
+            "6": 18.0,
+            "7": 18.0,
+            "8": 18.0,
+            "9": 20.0,
+            "10": 26.0,
+            "11": 30.0,
+            "12": 30.0,
+            "13": 33.0,
+            "14": 34.0,
+            "15": 34.0,
+            "16": 34.0,
+            "17": 34.0
+          }
+        }
+      },
+      "medicine_ball": {
+        "nome": "Saúde óssea (arremesso de medicine ball)",
+        "risco_quando": "abaixo",
+        "fonte": "p. 23 — Mello (2020)",
+        "cortes": {
+          "M": {
+            "6": 147.0,
+            "7": 168.7,
+            "8": 190.0,
+            "9": 210.0,
+            "10": 232.0,
+            "11": 260.0,
+            "12": 290.0,
+            "13": 335.0,
+            "14": 400.0,
+            "15": 440.0,
+            "16": 480.0,
+            "17": 500.0
+          },
+          "F": {
+            "6": 125.0,
+            "7": 140.0,
+            "8": 158.1,
+            "9": 175.0,
+            "10": 202.0,
+            "11": 228.0,
+            "12": 260.0,
+            "13": 280.0,
+            "14": 290.0,
+            "15": 306.0,
+            "16": 310.0,
+            "17": 315.0
+          }
+        }
+      },
+      "corrida_20m": {
+        "nome": "Saúde óssea (corrida de 20 m)",
+        "risco_quando": "acima",
+        "fonte": "p. 24 — Mello (2020)",
+        "cortes": {
+          "M": {
+            "6": 4.81,
+            "7": 4.52,
+            "8": 4.31,
+            "9": 4.25,
+            "10": 4.09,
+            "11": 4.0,
+            "12": 3.88,
+            "13": 3.72,
+            "14": 3.54,
+            "15": 3.4,
+            "16": 3.28,
+            "17": 3.22
+          },
+          "F": {
+            "6": 5.22,
+            "7": 4.88,
+            "8": 4.66,
+            "9": 4.58,
+            "10": 4.44,
+            "11": 4.36,
+            "12": 4.28,
+            "13": 4.17,
+            "14": 4.16,
+            "15": 4.07,
+            "16": 4.01,
+            "17": 3.91
+          }
+        }
+      }
+    }
+  },
+  "desempenho": {
+    "categorias": [
+      {
+        "codigo": "fraco",
+        "rotulo": "Fraco",
+        "percentil": "< P40"
+      },
+      {
+        "codigo": "razoavel",
+        "rotulo": "Razoável",
+        "percentil": "P40–59"
+      },
+      {
+        "codigo": "bom",
+        "rotulo": "Bom",
+        "percentil": "P60–79"
+      },
+      {
+        "codigo": "muito_bom",
+        "rotulo": "Muito bom",
+        "percentil": "P80–98"
+      },
+      {
+        "codigo": "excelencia",
+        "rotulo": "Excelência",
+        "percentil": "> P98"
+      }
+    ],
+    "fonte": "p. 25–32 — Mello, Pedretti, Nobre e Gaya (2021)",
+    "explicacao_formato": "Para testes 'maior_melhor' cada número é o VALOR MÍNIMO da categoria (abaixo de 'razoavel' = Fraco). Para testes 'menor_melhor' cada número é o VALOR MÁXIMO da categoria (acima de 'razoavel' = Fraco).",
+    "criterios": {
+      "corrida_6min": {
+        "sentido": "maior_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "razoavel": 730.0,
+              "bom": 827.0,
+              "muito_bom": 956.0,
+              "excelencia": 1317.0
+            },
+            "7": {
+              "razoavel": 752.0,
+              "bom": 849.0,
+              "muito_bom": 975.0,
+              "excelencia": 1303.0
+            },
+            "8": {
+              "razoavel": 774.0,
+              "bom": 871.0,
+              "muito_bom": 995.0,
+              "excelencia": 1301.0
+            },
+            "9": {
+              "razoavel": 797.0,
+              "bom": 895.0,
+              "muito_bom": 1018.0,
+              "excelencia": 1310.0
+            },
+            "10": {
+              "razoavel": 817.0,
+              "bom": 917.0,
+              "muito_bom": 1040.0,
+              "excelencia": 1323.0
+            },
+            "11": {
+              "razoavel": 837.0,
+              "bom": 939.0,
+              "muito_bom": 1062.0,
+              "excelencia": 1339.0
+            },
+            "12": {
+              "razoavel": 860.0,
+              "bom": 965.0,
+              "muito_bom": 1090.0,
+              "excelencia": 1367.0
+            },
+            "13": {
+              "razoavel": 895.0,
+              "bom": 1005.0,
+              "muito_bom": 1136.0,
+              "excelencia": 1422.0
+            },
+            "14": {
+              "razoavel": 939.0,
+              "bom": 1058.0,
+              "muito_bom": 1197.0,
+              "excelencia": 1499.0
+            },
+            "15": {
+              "razoavel": 986.0,
+              "bom": 1113.0,
+              "muito_bom": 1262.0,
+              "excelencia": 1585.0
+            },
+            "16": {
+              "razoavel": 1015.0,
+              "bom": 1149.0,
+              "muito_bom": 1306.0,
+              "excelencia": 1644.0
+            },
+            "17": {
+              "razoavel": 1038.0,
+              "bom": 1177.0,
+              "muito_bom": 1341.0,
+              "excelencia": 1692.0
+            }
+          },
+          "F": {
+            "6": {
+              "razoavel": 672.0,
+              "bom": 768.0,
+              "muito_bom": 901.0,
+              "excelencia": 1277.0
+            },
+            "7": {
+              "razoavel": 691.0,
+              "bom": 780.0,
+              "muito_bom": 892.0,
+              "excelencia": 1159.0
+            },
+            "8": {
+              "razoavel": 707.0,
+              "bom": 792.0,
+              "muito_bom": 896.0,
+              "excelencia": 1132.0
+            },
+            "9": {
+              "razoavel": 720.0,
+              "bom": 806.0,
+              "muito_bom": 911.0,
+              "excelencia": 1149.0
+            },
+            "10": {
+              "razoavel": 729.0,
+              "bom": 819.0,
+              "muito_bom": 932.0,
+              "excelencia": 1200.0
+            },
+            "11": {
+              "razoavel": 736.0,
+              "bom": 832.0,
+              "muito_bom": 954.0,
+              "excelencia": 1251.0
+            },
+            "12": {
+              "razoavel": 743.0,
+              "bom": 836.0,
+              "muito_bom": 948.0,
+              "excelencia": 1192.0
+            },
+            "13": {
+              "razoavel": 749.0,
+              "bom": 840.0,
+              "muito_bom": 948.0,
+              "excelencia": 1179.0
+            },
+            "14": {
+              "razoavel": 751.0,
+              "bom": 848.0,
+              "muito_bom": 970.0,
+              "excelencia": 1257.0
+            },
+            "15": {
+              "razoavel": 748.0,
+              "bom": 859.0,
+              "muito_bom": 1006.0,
+              "excelencia": 1391.0
+            },
+            "16": {
+              "razoavel": 746.0,
+              "bom": 866.0,
+              "muito_bom": 1022.0,
+              "excelencia": 1402.0
+            },
+            "17": {
+              "razoavel": 744.0,
+              "bom": 871.0,
+              "muito_bom": 1028.0,
+              "excelencia": 1390.0
+            }
+          }
+        }
+      },
+      "sentar_alcancar": {
+        "sentido": "maior_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "razoavel": 34.3,
+              "bom": 41.3,
+              "muito_bom": 50.4,
+              "excelencia": 74.0
+            },
+            "7": {
+              "razoavel": 33.3,
+              "bom": 39.7,
+              "muito_bom": 48.0,
+              "excelencia": 68.5
+            },
+            "8": {
+              "razoavel": 32.3,
+              "bom": 38.4,
+              "muito_bom": 46.0,
+              "excelencia": 64.0
+            },
+            "9": {
+              "razoavel": 31.3,
+              "bom": 37.2,
+              "muito_bom": 44.6,
+              "excelencia": 61.5
+            },
+            "10": {
+              "razoavel": 30.4,
+              "bom": 36.5,
+              "muito_bom": 43.9,
+              "excelencia": 60.8
+            },
+            "11": {
+              "razoavel": 29.8,
+              "bom": 35.7,
+              "muito_bom": 43.0,
+              "excelencia": 59.3
+            },
+            "12": {
+              "razoavel": 29.4,
+              "bom": 35.2,
+              "muito_bom": 42.2,
+              "excelencia": 57.9
+            },
+            "13": {
+              "razoavel": 29.1,
+              "bom": 35.3,
+              "muito_bom": 42.9,
+              "excelencia": 60.6
+            },
+            "14": {
+              "razoavel": 28.7,
+              "bom": 35.7,
+              "muito_bom": 44.8,
+              "excelencia": 67.2
+            },
+            "15": {
+              "razoavel": 28.4,
+              "bom": 36.4,
+              "muito_bom": 47.0,
+              "excelencia": 73.8
+            },
+            "16": {
+              "razoavel": 28.4,
+              "bom": 36.8,
+              "muito_bom": 48.1,
+              "excelencia": 76.6
+            },
+            "17": {
+              "razoavel": 28.7,
+              "bom": 36.9,
+              "muito_bom": 48.0,
+              "excelencia": 76.2
+            }
+          },
+          "F": {
+            "6": {
+              "razoavel": 37.0,
+              "bom": 43.9,
+              "muito_bom": 52.6,
+              "excelencia": 73.4
+            },
+            "7": {
+              "razoavel": 35.3,
+              "bom": 41.9,
+              "muito_bom": 50.0,
+              "excelencia": 69.1
+            },
+            "8": {
+              "razoavel": 33.8,
+              "bom": 40.1,
+              "muito_bom": 47.9,
+              "excelencia": 65.7
+            },
+            "9": {
+              "razoavel": 32.4,
+              "bom": 38.7,
+              "muito_bom": 46.3,
+              "excelencia": 63.6
+            },
+            "10": {
+              "razoavel": 31.3,
+              "bom": 37.6,
+              "muito_bom": 45.4,
+              "excelencia": 62.6
+            },
+            "11": {
+              "razoavel": 30.6,
+              "bom": 36.8,
+              "muito_bom": 44.3,
+              "excelencia": 61.0
+            },
+            "12": {
+              "razoavel": 30.4,
+              "bom": 36.4,
+              "muito_bom": 43.7,
+              "excelencia": 60.1
+            },
+            "13": {
+              "razoavel": 30.3,
+              "bom": 36.7,
+              "muito_bom": 44.6,
+              "excelencia": 62.9
+            },
+            "14": {
+              "razoavel": 30.1,
+              "bom": 37.3,
+              "muito_bom": 46.6,
+              "excelencia": 69.5
+            },
+            "15": {
+              "razoavel": 29.6,
+              "bom": 37.9,
+              "muito_bom": 48.9,
+              "excelencia": 77.1
+            },
+            "16": {
+              "razoavel": 29.2,
+              "bom": 37.9,
+              "muito_bom": 49.6,
+              "excelencia": 80.1
+            },
+            "17": {
+              "razoavel": 28.9,
+              "bom": 37.5,
+              "muito_bom": 49.0,
+              "excelencia": 79.0
+            }
+          }
+        }
+      },
+      "abdominais": {
+        "sentido": "maior_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "razoavel": 18.0,
+              "bom": 23.0,
+              "muito_bom": 28.0,
+              "excelencia": 39.0
+            },
+            "7": {
+              "razoavel": 20.0,
+              "bom": 26.0,
+              "muito_bom": 31.0,
+              "excelencia": 43.0
+            },
+            "8": {
+              "razoavel": 23.0,
+              "bom": 28.0,
+              "muito_bom": 34.0,
+              "excelencia": 46.0
+            },
+            "9": {
+              "razoavel": 25.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 48.0
+            },
+            "10": {
+              "razoavel": 26.0,
+              "bom": 32.0,
+              "muito_bom": 37.0,
+              "excelencia": 49.0
+            },
+            "11": {
+              "razoavel": 27.0,
+              "bom": 33.0,
+              "muito_bom": 39.0,
+              "excelencia": 50.0
+            },
+            "12": {
+              "razoavel": 29.0,
+              "bom": 35.0,
+              "muito_bom": 40.0,
+              "excelencia": 52.0
+            },
+            "13": {
+              "razoavel": 30.0,
+              "bom": 36.0,
+              "muito_bom": 42.0,
+              "excelencia": 54.0
+            },
+            "14": {
+              "razoavel": 32.0,
+              "bom": 38.0,
+              "muito_bom": 44.0,
+              "excelencia": 57.0
+            },
+            "15": {
+              "razoavel": 34.0,
+              "bom": 40.0,
+              "muito_bom": 47.0,
+              "excelencia": 60.0
+            },
+            "16": {
+              "razoavel": 35.0,
+              "bom": 42.0,
+              "muito_bom": 48.0,
+              "excelencia": 62.0
+            },
+            "17": {
+              "razoavel": 36.0,
+              "bom": 43.0,
+              "muito_bom": 49.0,
+              "excelencia": 63.0
+            }
+          },
+          "F": {
+            "6": {
+              "razoavel": 17.0,
+              "bom": 22.0,
+              "muito_bom": 27.0,
+              "excelencia": 37.0
+            },
+            "7": {
+              "razoavel": 19.0,
+              "bom": 24.0,
+              "muito_bom": 30.0,
+              "excelencia": 40.0
+            },
+            "8": {
+              "razoavel": 20.0,
+              "bom": 26.0,
+              "muito_bom": 32.0,
+              "excelencia": 43.0
+            },
+            "9": {
+              "razoavel": 21.0,
+              "bom": 27.0,
+              "muito_bom": 33.0,
+              "excelencia": 45.0
+            },
+            "10": {
+              "razoavel": 22.0,
+              "bom": 28.0,
+              "muito_bom": 34.0,
+              "excelencia": 45.0
+            },
+            "11": {
+              "razoavel": 23.0,
+              "bom": 29.0,
+              "muito_bom": 34.0,
+              "excelencia": 46.0
+            },
+            "12": {
+              "razoavel": 23.0,
+              "bom": 29.0,
+              "muito_bom": 35.0,
+              "excelencia": 46.0
+            },
+            "13": {
+              "razoavel": 24.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 48.0
+            },
+            "14": {
+              "razoavel": 24.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 49.0
+            },
+            "15": {
+              "razoavel": 24.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 49.0
+            },
+            "16": {
+              "razoavel": 23.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 49.0
+            },
+            "17": {
+              "razoavel": 23.0,
+              "bom": 30.0,
+              "muito_bom": 36.0,
+              "excelencia": 48.0
+            }
+          }
+        }
+      },
+      "medicine_ball": {
+        "sentido": "maior_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "razoavel": 136.2,
+              "bom": 155.0,
+              "muito_bom": 180.4,
+              "excelencia": 249.0
+            },
+            "7": {
+              "razoavel": 154.9,
+              "bom": 175.6,
+              "muito_bom": 201.4,
+              "excelencia": 261.4
+            },
+            "8": {
+              "razoavel": 173.4,
+              "bom": 195.9,
+              "muito_bom": 223.3,
+              "excelencia": 284.3
+            },
+            "9": {
+              "razoavel": 192.2,
+              "bom": 216.8,
+              "muito_bom": 247.0,
+              "excelencia": 315.3
+            },
+            "10": {
+              "razoavel": 209.2,
+              "bom": 235.7,
+              "muito_bom": 268.8,
+              "excelencia": 345.4
+            },
+            "11": {
+              "razoavel": 230.1,
+              "bom": 259.2,
+              "muito_bom": 295.1,
+              "excelencia": 376.8
+            },
+            "12": {
+              "razoavel": 255.2,
+              "bom": 287.7,
+              "muito_bom": 327.4,
+              "excelencia": 416.2
+            },
+            "13": {
+              "razoavel": 295.6,
+              "bom": 334.0,
+              "muito_bom": 380.0,
+              "excelencia": 479.7
+            },
+            "14": {
+              "razoavel": 348.5,
+              "bom": 394.0,
+              "muito_bom": 446.5,
+              "excelencia": 554.5
+            },
+            "15": {
+              "razoavel": 405.1,
+              "bom": 456.1,
+              "muito_bom": 513.0,
+              "excelencia": 623.5
+            },
+            "16": {
+              "razoavel": 448.3,
+              "bom": 501.6,
+              "muito_bom": 560.1,
+              "excelencia": 670.9
+            },
+            "17": {
+              "razoavel": 486.8,
+              "bom": 541.2,
+              "muito_bom": 600.2,
+              "excelencia": 710.4
+            }
+          },
+          "F": {
+            "6": {
+              "razoavel": 129.7,
+              "bom": 146.7,
+              "muito_bom": 167.5,
+              "excelencia": 214.9
+            },
+            "7": {
+              "razoavel": 141.7,
+              "bom": 160.0,
+              "muito_bom": 182.1,
+              "excelencia": 230.5
+            },
+            "8": {
+              "razoavel": 156.6,
+              "bom": 176.5,
+              "muito_bom": 200.4,
+              "excelencia": 252.2
+            },
+            "9": {
+              "razoavel": 174.1,
+              "bom": 195.9,
+              "muito_bom": 222.2,
+              "excelencia": 279.6
+            },
+            "10": {
+              "razoavel": 191.9,
+              "bom": 215.6,
+              "muito_bom": 244.4,
+              "excelencia": 308.1
+            },
+            "11": {
+              "razoavel": 214.3,
+              "bom": 240.3,
+              "muito_bom": 271.9,
+              "excelencia": 341.9
+            },
+            "12": {
+              "razoavel": 236.8,
+              "bom": 265.1,
+              "muito_bom": 299.0,
+              "excelencia": 372.2
+            },
+            "13": {
+              "razoavel": 261.3,
+              "bom": 292.2,
+              "muito_bom": 328.3,
+              "excelencia": 403.5
+            },
+            "14": {
+              "razoavel": 283.5,
+              "bom": 316.6,
+              "muito_bom": 354.5,
+              "excelencia": 431.8
+            },
+            "15": {
+              "razoavel": 299.9,
+              "bom": 334.2,
+              "muito_bom": 373.5,
+              "excelencia": 452.9
+            },
+            "16": {
+              "razoavel": 309.7,
+              "bom": 344.7,
+              "muito_bom": 385.1,
+              "excelencia": 468.1
+            },
+            "17": {
+              "razoavel": 318.4,
+              "bom": 353.8,
+              "muito_bom": 395.6,
+              "excelencia": 484.1
+            }
+          }
+        }
+      },
+      "salto_horizontal": {
+        "sentido": "maior_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "razoavel": 100.1,
+              "bom": 111.6,
+              "muito_bom": 125.7,
+              "excelencia": 158.0
+            },
+            "7": {
+              "razoavel": 107.5,
+              "bom": 119.0,
+              "muito_bom": 133.0,
+              "excelencia": 164.2
+            },
+            "8": {
+              "razoavel": 114.7,
+              "bom": 126.3,
+              "muito_bom": 140.2,
+              "excelencia": 170.7
+            },
+            "9": {
+              "razoavel": 122.2,
+              "bom": 134.0,
+              "muito_bom": 147.9,
+              "excelencia": 178.1
+            },
+            "10": {
+              "razoavel": 129.6,
+              "bom": 141.6,
+              "muito_bom": 155.8,
+              "excelencia": 185.9
+            },
+            "11": {
+              "razoavel": 136.6,
+              "bom": 148.9,
+              "muito_bom": 163.3,
+              "excelencia": 193.4
+            },
+            "12": {
+              "razoavel": 143.1,
+              "bom": 155.9,
+              "muito_bom": 170.6,
+              "excelencia": 201.2
+            },
+            "13": {
+              "razoavel": 152.6,
+              "bom": 166.2,
+              "muito_bom": 181.9,
+              "excelencia": 213.9
+            },
+            "14": {
+              "razoavel": 164.0,
+              "bom": 178.9,
+              "muito_bom": 195.8,
+              "excelencia": 230.0
+            },
+            "15": {
+              "razoavel": 175.3,
+              "bom": 191.4,
+              "muito_bom": 209.5,
+              "excelencia": 245.6
+            },
+            "16": {
+              "razoavel": 182.6,
+              "bom": 199.4,
+              "muito_bom": 218.2,
+              "excelencia": 255.3
+            },
+            "17": {
+              "razoavel": 188.5,
+              "bom": 205.9,
+              "muito_bom": 225.1,
+              "excelencia": 262.6
+            }
+          },
+          "F": {
+            "6": {
+              "razoavel": 88.3,
+              "bom": 99.3,
+              "muito_bom": 112.9,
+              "excelencia": 143.2
+            },
+            "7": {
+              "razoavel": 96.2,
+              "bom": 107.4,
+              "muito_bom": 120.9,
+              "excelencia": 151.1
+            },
+            "8": {
+              "razoavel": 103.5,
+              "bom": 114.7,
+              "muito_bom": 128.4,
+              "excelencia": 158.5
+            },
+            "9": {
+              "razoavel": 110.8,
+              "bom": 122.2,
+              "muito_bom": 136.0,
+              "excelencia": 166.3
+            },
+            "10": {
+              "razoavel": 117.7,
+              "bom": 129.3,
+              "muito_bom": 143.4,
+              "excelencia": 174.1
+            },
+            "11": {
+              "razoavel": 123.9,
+              "bom": 135.9,
+              "muito_bom": 150.4,
+              "excelencia": 181.8
+            },
+            "12": {
+              "razoavel": 128.0,
+              "bom": 140.4,
+              "muito_bom": 155.4,
+              "excelencia": 187.7
+            },
+            "13": {
+              "razoavel": 130.8,
+              "bom": 143.8,
+              "muito_bom": 159.4,
+              "excelencia": 193.1
+            },
+            "14": {
+              "razoavel": 132.0,
+              "bom": 145.7,
+              "muito_bom": 162.0,
+              "excelencia": 197.4
+            },
+            "15": {
+              "razoavel": 131.8,
+              "bom": 146.3,
+              "muito_bom": 163.6,
+              "excelencia": 200.8
+            },
+            "16": {
+              "razoavel": 131.2,
+              "bom": 146.3,
+              "muito_bom": 164.4,
+              "excelencia": 203.3
+            },
+            "17": {
+              "razoavel": 130.5,
+              "bom": 146.3,
+              "muito_bom": 165.2,
+              "excelencia": 205.7
+            }
+          }
+        }
+      },
+      "quadrado": {
+        "sentido": "menor_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "excelencia": 6.2,
+              "muito_bom": 7.1,
+              "bom": 7.6,
+              "razoavel": 8.07
+            },
+            "7": {
+              "excelencia": 6.01,
+              "muito_bom": 6.9,
+              "bom": 7.39,
+              "razoavel": 7.85
+            },
+            "8": {
+              "excelencia": 5.85,
+              "muito_bom": 6.71,
+              "bom": 7.2,
+              "razoavel": 7.65
+            },
+            "9": {
+              "excelencia": 5.69,
+              "muito_bom": 6.53,
+              "bom": 7.0,
+              "razoavel": 7.45
+            },
+            "10": {
+              "excelencia": 5.54,
+              "muito_bom": 6.35,
+              "bom": 6.81,
+              "razoavel": 7.25
+            },
+            "11": {
+              "excelencia": 5.37,
+              "muito_bom": 6.15,
+              "bom": 6.6,
+              "razoavel": 7.02
+            },
+            "12": {
+              "excelencia": 5.22,
+              "muito_bom": 5.98,
+              "bom": 6.41,
+              "razoavel": 6.82
+            },
+            "13": {
+              "excelencia": 5.08,
+              "muito_bom": 5.8,
+              "bom": 6.22,
+              "razoavel": 6.62
+            },
+            "14": {
+              "excelencia": 4.93,
+              "muito_bom": 5.62,
+              "bom": 6.03,
+              "razoavel": 6.42
+            },
+            "15": {
+              "excelencia": 4.76,
+              "muito_bom": 5.42,
+              "bom": 5.81,
+              "razoavel": 6.19
+            },
+            "16": {
+              "excelencia": 4.62,
+              "muito_bom": 5.24,
+              "bom": 5.62,
+              "razoavel": 5.99
+            },
+            "17": {
+              "excelencia": 4.47,
+              "muito_bom": 5.07,
+              "bom": 5.43,
+              "razoavel": 5.79
+            }
+          },
+          "F": {
+            "6": {
+              "excelencia": 6.67,
+              "muito_bom": 7.67,
+              "bom": 8.26,
+              "razoavel": 8.85
+            },
+            "7": {
+              "excelencia": 6.32,
+              "muito_bom": 7.35,
+              "bom": 7.93,
+              "razoavel": 8.47
+            },
+            "8": {
+              "excelencia": 6.09,
+              "muito_bom": 7.09,
+              "bom": 7.64,
+              "razoavel": 8.15
+            },
+            "9": {
+              "excelencia": 5.97,
+              "muito_bom": 6.87,
+              "bom": 7.37,
+              "razoavel": 7.85
+            },
+            "10": {
+              "excelencia": 5.81,
+              "muito_bom": 6.66,
+              "bom": 7.14,
+              "razoavel": 7.6
+            },
+            "11": {
+              "excelencia": 5.67,
+              "muito_bom": 6.49,
+              "bom": 6.95,
+              "razoavel": 7.39
+            },
+            "12": {
+              "excelencia": 5.61,
+              "muito_bom": 6.37,
+              "bom": 6.82,
+              "razoavel": 7.27
+            },
+            "13": {
+              "excelencia": 5.47,
+              "muito_bom": 6.25,
+              "bom": 6.7,
+              "razoavel": 7.15
+            },
+            "14": {
+              "excelencia": 5.32,
+              "muito_bom": 6.11,
+              "bom": 6.58,
+              "razoavel": 7.05
+            },
+            "15": {
+              "excelencia": 5.21,
+              "muito_bom": 6.0,
+              "bom": 6.48,
+              "razoavel": 6.97
+            },
+            "16": {
+              "excelencia": 5.12,
+              "muito_bom": 5.92,
+              "bom": 6.42,
+              "razoavel": 6.92
+            },
+            "17": {
+              "excelencia": 5.02,
+              "muito_bom": 5.84,
+              "bom": 6.36,
+              "razoavel": 6.88
+            }
+          }
+        }
+      },
+      "corrida_20m": {
+        "sentido": "menor_melhor",
+        "cortes": {
+          "M": {
+            "6": {
+              "excelencia": 3.61,
+              "muito_bom": 4.21,
+              "bom": 4.57,
+              "razoavel": 4.94
+            },
+            "7": {
+              "excelencia": 3.52,
+              "muito_bom": 4.08,
+              "bom": 4.42,
+              "razoavel": 4.75
+            },
+            "8": {
+              "excelencia": 3.44,
+              "muito_bom": 3.97,
+              "bom": 4.28,
+              "razoavel": 4.59
+            },
+            "9": {
+              "excelencia": 3.37,
+              "muito_bom": 3.86,
+              "bom": 4.15,
+              "razoavel": 4.44
+            },
+            "10": {
+              "excelencia": 3.3,
+              "muito_bom": 3.76,
+              "bom": 4.03,
+              "razoavel": 4.3
+            },
+            "11": {
+              "excelencia": 3.22,
+              "muito_bom": 3.65,
+              "bom": 3.91,
+              "razoavel": 4.16
+            },
+            "12": {
+              "excelencia": 3.14,
+              "muito_bom": 3.56,
+              "bom": 3.8,
+              "razoavel": 4.04
+            },
+            "13": {
+              "excelencia": 3.04,
+              "muito_bom": 3.44,
+              "bom": 3.68,
+              "razoavel": 3.91
+            },
+            "14": {
+              "excelencia": 2.92,
+              "muito_bom": 3.3,
+              "bom": 3.54,
+              "razoavel": 3.78
+            },
+            "15": {
+              "excelencia": 2.78,
+              "muito_bom": 3.16,
+              "bom": 3.39,
+              "razoavel": 3.63
+            },
+            "16": {
+              "excelencia": 2.68,
+              "muito_bom": 3.05,
+              "bom": 3.28,
+              "razoavel": 3.53
+            },
+            "17": {
+              "excelencia": 2.58,
+              "muito_bom": 2.95,
+              "bom": 3.19,
+              "razoavel": 3.43
+            }
+          },
+          "F": {
+            "6": {
+              "excelencia": 3.98,
+              "muito_bom": 4.56,
+              "bom": 4.91,
+              "razoavel": 5.27
+            },
+            "7": {
+              "excelencia": 3.84,
+              "muito_bom": 4.39,
+              "bom": 4.72,
+              "razoavel": 5.05
+            },
+            "8": {
+              "excelencia": 3.72,
+              "muito_bom": 4.23,
+              "bom": 4.55,
+              "razoavel": 4.86
+            },
+            "9": {
+              "excelencia": 3.6,
+              "muito_bom": 4.09,
+              "bom": 4.39,
+              "razoavel": 4.68
+            },
+            "10": {
+              "excelencia": 3.5,
+              "muito_bom": 3.97,
+              "bom": 4.25,
+              "razoavel": 4.53
+            },
+            "11": {
+              "excelencia": 3.41,
+              "muito_bom": 3.86,
+              "bom": 4.14,
+              "razoavel": 4.41
+            },
+            "12": {
+              "excelencia": 3.34,
+              "muito_bom": 3.79,
+              "bom": 4.06,
+              "razoavel": 4.33
+            },
+            "13": {
+              "excelencia": 3.27,
+              "muito_bom": 3.73,
+              "bom": 4.0,
+              "razoavel": 4.28
+            },
+            "14": {
+              "excelencia": 3.2,
+              "muito_bom": 3.67,
+              "bom": 3.96,
+              "razoavel": 4.25
+            },
+            "15": {
+              "excelencia": 3.11,
+              "muito_bom": 3.61,
+              "bom": 3.91,
+              "razoavel": 4.22
+            },
+            "16": {
+              "excelencia": 3.03,
+              "muito_bom": 3.55,
+              "bom": 3.87,
+              "razoavel": 4.21
+            },
+            "17": {
+              "excelencia": 2.95,
+              "muito_bom": 3.49,
+              "bom": 3.83,
+              "razoavel": 4.19
+            }
+          }
+        }
+      }
+    }
+  },
+  "notas_de_transcricao": [
+    "salto_horizontal: o manual imprime a faixa 'Excelência' como '≤ X' em todas as idades; trata-se de erro tipográfico evidente (o valor é o limite inferior da faixa mais alta). Adotado: '≥ X'.",
+    "corrida_6min M 6 anos: faixas sobrepostas — fim de 'Bom' (956.0) ≥ início de 'Muito bom' (956.0). Adotado: valor ≥ 956.0 classifica como 'Muito bom'.",
+    "corrida_6min M 7 anos: faixas sobrepostas — fim de 'Bom' (975.0) ≥ início de 'Muito bom' (975.0). Adotado: valor ≥ 975.0 classifica como 'Muito bom'.",
+    "corrida_6min M 8 anos: faixas sobrepostas — fim de 'Bom' (995.0) ≥ início de 'Muito bom' (995.0). Adotado: valor ≥ 995.0 classifica como 'Muito bom'.",
+    "corrida_6min M 9 anos: faixas sobrepostas — fim de 'Bom' (1018.0) ≥ início de 'Muito bom' (1018.0). Adotado: valor ≥ 1018.0 classifica como 'Muito bom'.",
+    "corrida_6min M 10 anos: faixas sobrepostas — fim de 'Bom' (1040.0) ≥ início de 'Muito bom' (1040.0). Adotado: valor ≥ 1040.0 classifica como 'Muito bom'.",
+    "corrida_6min M 11 anos: faixas sobrepostas — fim de 'Bom' (1062.0) ≥ início de 'Muito bom' (1062.0). Adotado: valor ≥ 1062.0 classifica como 'Muito bom'.",
+    "corrida_6min M 12 anos: faixas sobrepostas — fim de 'Bom' (1090.0) ≥ início de 'Muito bom' (1090.0). Adotado: valor ≥ 1090.0 classifica como 'Muito bom'.",
+    "corrida_6min M 13 anos: faixas sobrepostas — fim de 'Bom' (1136.0) ≥ início de 'Muito bom' (1136.0). Adotado: valor ≥ 1136.0 classifica como 'Muito bom'.",
+    "corrida_6min M 14 anos: faixas sobrepostas — fim de 'Bom' (1197.0) ≥ início de 'Muito bom' (1197.0). Adotado: valor ≥ 1197.0 classifica como 'Muito bom'.",
+    "corrida_6min M 15 anos: faixas sobrepostas — fim de 'Bom' (1262.0) ≥ início de 'Muito bom' (1262.0). Adotado: valor ≥ 1262.0 classifica como 'Muito bom'.",
+    "corrida_6min M 16 anos: faixas sobrepostas — fim de 'Bom' (1306.0) ≥ início de 'Muito bom' (1306.0). Adotado: valor ≥ 1306.0 classifica como 'Muito bom'.",
+    "corrida_6min M 17 anos: faixas sobrepostas — fim de 'Bom' (1341.0) ≥ início de 'Muito bom' (1341.0). Adotado: valor ≥ 1341.0 classifica como 'Muito bom'.",
+    "sentar_alcancar F 6 anos: faixas sobrepostas — fim de 'Muito bom' (73.4) ≥ início de 'Excelência' (73.4). Adotado: valor ≥ 73.4 classifica como 'Excelência'.",
+    "sentar_alcancar F 7 anos: faixas sobrepostas — fim de 'Muito bom' (69.1) ≥ início de 'Excelência' (69.1). Adotado: valor ≥ 69.1 classifica como 'Excelência'.",
+    "sentar_alcancar F 8 anos: faixas sobrepostas — fim de 'Muito bom' (65.7) ≥ início de 'Excelência' (65.7). Adotado: valor ≥ 65.7 classifica como 'Excelência'.",
+    "sentar_alcancar F 9 anos: faixas sobrepostas — fim de 'Muito bom' (63.6) ≥ início de 'Excelência' (63.6). Adotado: valor ≥ 63.6 classifica como 'Excelência'.",
+    "sentar_alcancar F 10 anos: faixas sobrepostas — fim de 'Muito bom' (62.6) ≥ início de 'Excelência' (62.6). Adotado: valor ≥ 62.6 classifica como 'Excelência'.",
+    "sentar_alcancar F 11 anos: faixas sobrepostas — fim de 'Muito bom' (61.0) ≥ início de 'Excelência' (61.0). Adotado: valor ≥ 61.0 classifica como 'Excelência'.",
+    "sentar_alcancar F 12 anos: faixas sobrepostas — fim de 'Muito bom' (60.1) ≥ início de 'Excelência' (60.1). Adotado: valor ≥ 60.1 classifica como 'Excelência'.",
+    "sentar_alcancar F 13 anos: faixas sobrepostas — fim de 'Muito bom' (62.9) ≥ início de 'Excelência' (62.9). Adotado: valor ≥ 62.9 classifica como 'Excelência'.",
+    "sentar_alcancar F 14 anos: faixas sobrepostas — fim de 'Muito bom' (69.5) ≥ início de 'Excelência' (69.5). Adotado: valor ≥ 69.5 classifica como 'Excelência'.",
+    "sentar_alcancar F 15 anos: faixas sobrepostas — fim de 'Muito bom' (77.1) ≥ início de 'Excelência' (77.1). Adotado: valor ≥ 77.1 classifica como 'Excelência'.",
+    "sentar_alcancar F 16 anos: faixas sobrepostas — fim de 'Muito bom' (80.1) ≥ início de 'Excelência' (80.1). Adotado: valor ≥ 80.1 classifica como 'Excelência'.",
+    "sentar_alcancar F 17 anos: faixas sobrepostas — fim de 'Muito bom' (79.0) ≥ início de 'Excelência' (79.0). Adotado: valor ≥ 79.0 classifica como 'Excelência'.",
+    "abdominais F 6 anos: faixas sobrepostas — fim de 'Muito bom' (37.0) ≥ início de 'Excelência' (37.0). Adotado: valor ≥ 37.0 classifica como 'Excelência'.",
+    "abdominais F 7 anos: faixas sobrepostas — fim de 'Muito bom' (40.0) ≥ início de 'Excelência' (40.0). Adotado: valor ≥ 40.0 classifica como 'Excelência'.",
+    "abdominais F 8 anos: faixas sobrepostas — fim de 'Muito bom' (43.0) ≥ início de 'Excelência' (43.0). Adotado: valor ≥ 43.0 classifica como 'Excelência'.",
+    "abdominais F 9 anos: faixas sobrepostas — fim de 'Muito bom' (45.0) ≥ início de 'Excelência' (45.0). Adotado: valor ≥ 45.0 classifica como 'Excelência'.",
+    "abdominais F 10 anos: faixas sobrepostas — fim de 'Muito bom' (45.0) ≥ início de 'Excelência' (45.0). Adotado: valor ≥ 45.0 classifica como 'Excelência'.",
+    "abdominais F 11 anos: faixas sobrepostas — fim de 'Muito bom' (46.0) ≥ início de 'Excelência' (46.0). Adotado: valor ≥ 46.0 classifica como 'Excelência'.",
+    "abdominais F 12 anos: faixas sobrepostas — fim de 'Muito bom' (46.0) ≥ início de 'Excelência' (46.0). Adotado: valor ≥ 46.0 classifica como 'Excelência'.",
+    "abdominais F 13 anos: faixas sobrepostas — fim de 'Muito bom' (48.0) ≥ início de 'Excelência' (48.0). Adotado: valor ≥ 48.0 classifica como 'Excelência'.",
+    "abdominais F 14 anos: faixas sobrepostas — fim de 'Muito bom' (49.0) ≥ início de 'Excelência' (49.0). Adotado: valor ≥ 49.0 classifica como 'Excelência'.",
+    "abdominais F 15 anos: faixas sobrepostas — fim de 'Muito bom' (49.0) ≥ início de 'Excelência' (49.0). Adotado: valor ≥ 49.0 classifica como 'Excelência'.",
+    "abdominais F 16 anos: faixas sobrepostas — fim de 'Muito bom' (49.0) ≥ início de 'Excelência' (49.0). Adotado: valor ≥ 49.0 classifica como 'Excelência'.",
+    "abdominais F 17 anos: faixas sobrepostas — fim de 'Muito bom' (48.0) ≥ início de 'Excelência' (48.0). Adotado: valor ≥ 48.0 classifica como 'Excelência'.",
+    "medicine_ball M 15 anos: faixas sobrepostas — fim de 'Razoável' (456.1) ≥ início de 'Bom' (456.1). Adotado: valor ≥ 456.1 classifica como 'Bom'.",
+    "medicine_ball M 16 anos: faixas sobrepostas — fim de 'Razoável' (501.6) ≥ início de 'Bom' (501.6). Adotado: valor ≥ 501.6 classifica como 'Bom'.",
+    "medicine_ball M 17 anos: faixas sobrepostas — fim de 'Razoável' (541.2) ≥ início de 'Bom' (541.2). Adotado: valor ≥ 541.2 classifica como 'Bom'.",
+    "quadrado F 6 anos: faixas sobrepostas — fim de 'Muito bom' (7.67) ≥ início de 'Bom' (7.66). Adotado: valor ≤ 7.67 classifica como 'Muito bom'."
+  ]
+}

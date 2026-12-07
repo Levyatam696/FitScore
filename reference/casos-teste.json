@@ -1,0 +1,894 @@
+{
+  "descricao": "Casos de verificação compartilhados entre os motores de cálculo do servidor (Python) e do navegador (TypeScript). Cada resultado esperado foi conferido manualmente contra o Manual PROESP-Br 2021 (página indicada). Concentram-se nas FRONTEIRAS das faixas, nos testes de regra invertida (menor é melhor), nas sobreposições do manual e nas regras de igualdade. A seção 'faixas' confere os pontos de corte do protocolo de adultos (adultos-oms) com as fontes citadas no próprio arquivo do protocolo (OMS e Ashwell & Gibson, 2016), também nas fronteiras (≥ e >).",
+  "classificacao": [
+    {
+      "item": "imc",
+      "sexo": "M",
+      "idade": 10,
+      "valor": 20.7,
+      "saude": "saudavel",
+      "nota": "p.18: corte 20,7; igual ao corte = saudável (convenção documentada)"
+    },
+    {
+      "item": "imc",
+      "sexo": "M",
+      "idade": 10,
+      "valor": 20.8,
+      "saude": "risco",
+      "nota": "p.18: acima do corte"
+    },
+    {
+      "item": "imc",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 24.1,
+      "saude": "risco",
+      "nota": "p.18: corte 24,0"
+    },
+    {
+      "item": "imc",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 16.9,
+      "saude": "saudavel",
+      "nota": "p.18: corte 17,0"
+    },
+    {
+      "item": "rce",
+      "sexo": "M",
+      "idade": 8,
+      "valor": 0.5,
+      "saude": "saudavel",
+      "nota": "p.20: 0,50 ou abaixo = saudável"
+    },
+    {
+      "item": "rce",
+      "sexo": "F",
+      "idade": 15,
+      "valor": 0.51,
+      "saude": "risco",
+      "nota": "p.20: 0,51 = risco"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 674,
+      "saude": "risco",
+      "desempenho": "fraco",
+      "nota": "p.19 corte 675; p.26 Fraco < 730"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 675,
+      "saude": "saudavel",
+      "desempenho": "fraco"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 729,
+      "saude": "saudavel",
+      "desempenho": "fraco"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 730,
+      "saude": "saudavel",
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 826,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 827,
+      "desempenho": "bom"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 955,
+      "desempenho": "bom"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 956,
+      "desempenho": "muito_bom",
+      "nota": "sobreposição do manual (956 em Bom e M. Bom): adotado M. Bom"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 1316,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 1317,
+      "desempenho": "excelencia"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 1109,
+      "saude": "risco",
+      "desempenho": "muito_bom",
+      "nota": "p.19 corte 1110 (abaixo = risco); p.26 M. Bom 1028-1389"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 743,
+      "saude": "risco",
+      "desempenho": "fraco"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 744,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 1390,
+      "saude": "saudavel",
+      "desempenho": "excelencia"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 40.4,
+      "saude": "risco",
+      "desempenho": "razoavel",
+      "nota": "p.21 corte 40,5; p.27 Razoável 37,0-43,8"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 40.5,
+      "saude": "saudavel"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 36.9,
+      "desempenho": "fraco"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 37.0,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 43.9,
+      "desempenho": "bom"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 52.6,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 73.3,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 73.4,
+      "desempenho": "excelencia",
+      "nota": "sobreposição do manual (73,4 em M. Bom e Excelência): adotado Excelência (≥)"
+    },
+    {
+      "item": "sentar_alcancar",
+      "sexo": "M",
+      "idade": 13,
+      "valor": 26.4,
+      "saude": "risco",
+      "desempenho": "fraco",
+      "nota": "p.21 corte 26,5; p.27 Fraco < 29,1"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 40,
+      "saude": "risco",
+      "desempenho": "muito_bom",
+      "nota": "p.22 corte 41; p.28 M. Bom 40-51"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 41,
+      "saude": "saudavel",
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 28,
+      "desempenho": "fraco"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 29,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 35,
+      "desempenho": "bom"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 51,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "M",
+      "idade": 12,
+      "valor": 52,
+      "desempenho": "excelencia"
+    },
+    {
+      "item": "abdominais",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 37,
+      "desempenho": "excelencia",
+      "nota": "sobreposição: 37 em M. Bom e Excelência → Excelência"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 439.9,
+      "saude": "risco",
+      "desempenho": "razoavel",
+      "nota": "p.23 corte 440,0; p.29 Razoável 405,1-456,1"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 440.0,
+      "saude": "saudavel"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 405.0,
+      "desempenho": "fraco"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 456.0,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 456.1,
+      "desempenho": "bom",
+      "nota": "sobreposição: 456,1 em Razoável e Bom → Bom"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "M",
+      "idade": 15,
+      "valor": 623.5,
+      "desempenho": "excelencia"
+    },
+    {
+      "item": "medicine_ball",
+      "sexo": "F",
+      "idade": 8,
+      "valor": 158.0,
+      "saude": "risco",
+      "desempenho": "razoavel",
+      "nota": "p.23 corte F8 = 158,1 (abaixo = risco); p.29 Razoável 156,6-176,4"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 130.4,
+      "desempenho": "fraco",
+      "nota": "p.30; salto não possui critério de saúde"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 130.5,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 146.3,
+      "desempenho": "bom"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 165.2,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 205.6,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "F",
+      "idade": 17,
+      "valor": 205.7,
+      "desempenho": "excelencia",
+      "nota": "erro tipográfico do manual (≤) tratado como ≥"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 6.2,
+      "desempenho": "excelencia",
+      "nota": "p.31: regra invertida (menor é melhor)"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 6.21,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 7.1,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 7.11,
+      "desempenho": "bom"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 7.6,
+      "desempenho": "bom"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 7.61,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 8.07,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "M",
+      "idade": 6,
+      "valor": 8.08,
+      "desempenho": "fraco"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 7.66,
+      "desempenho": "muito_bom",
+      "nota": "sobreposição do manual F6 (M. Bom até 7,67; Bom desde 7,66) → M. Bom"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 7.68,
+      "desempenho": "bom"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 2.58,
+      "saude": "saudavel",
+      "desempenho": "excelencia",
+      "nota": "p.24 corte 3,22 (acima = risco); p.32 invertido"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 2.59,
+      "desempenho": "muito_bom"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 3.22,
+      "saude": "saudavel",
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 3.23,
+      "saude": "risco",
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 3.43,
+      "desempenho": "razoavel"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "M",
+      "idade": 17,
+      "valor": 3.44,
+      "saude": "risco",
+      "desempenho": "fraco"
+    },
+    {
+      "item": "corrida_20m",
+      "sexo": "F",
+      "idade": 6,
+      "valor": 5.23,
+      "saude": "risco",
+      "desempenho": "razoavel",
+      "nota": "p.24 corte 5,22; p.32 Razoável 4,92-5,27"
+    },
+    {
+      "item": "corrida_6min",
+      "sexo": "M",
+      "idade": 5,
+      "valor": 800,
+      "saude": "sem_referencia",
+      "desempenho": "sem_referencia",
+      "nota": "fora da faixa 6-17 anos"
+    },
+    {
+      "item": "quadrado",
+      "sexo": "F",
+      "idade": 18,
+      "valor": 6.0,
+      "desempenho": "sem_referencia"
+    },
+    {
+      "item": "salto_horizontal",
+      "sexo": "M",
+      "idade": 10,
+      "valor": 150.0,
+      "saude": "nao_aplicavel",
+      "desempenho": "bom",
+      "nota": "salto não tem critério de saúde no manual; p.30 Bom 141,6-155,7"
+    },
+    {
+      "item": "envergadura",
+      "sexo": "M",
+      "idade": 10,
+      "valor": 140.0,
+      "saude": "nao_aplicavel",
+      "desempenho": "nao_aplicavel",
+      "nota": "medida sem norma de classificação"
+    }
+  ],
+  "idade": [
+    {
+      "nascimento": "2014-03-15",
+      "avaliacao": "2024-03-14",
+      "idade": 9,
+      "nota": "véspera do aniversário"
+    },
+    {
+      "nascimento": "2014-03-15",
+      "avaliacao": "2024-03-15",
+      "idade": 10,
+      "nota": "dia do aniversário"
+    },
+    {
+      "nascimento": "2012-02-29",
+      "avaliacao": "2023-02-28",
+      "idade": 10,
+      "nota": "nascido em 29/02: completa anos em 01/03 nos anos não bissextos"
+    },
+    {
+      "nascimento": "2012-02-29",
+      "avaliacao": "2023-03-01",
+      "idade": 11
+    },
+    {
+      "nascimento": "2012-02-29",
+      "avaliacao": "2024-02-29",
+      "idade": 12
+    },
+    {
+      "nascimento": "2010-12-31",
+      "avaliacao": "2026-01-01",
+      "idade": 15
+    }
+  ],
+  "indices": [
+    {
+      "massa_corporal": 40.0,
+      "estatura": 150.0,
+      "imc": 17.8,
+      "nota": "40 / 1,5² = 17,777…"
+    },
+    {
+      "massa_corporal": 32.5,
+      "estatura": 140.0,
+      "imc": 16.6,
+      "nota": "32,5 / 1,96 = 16,581…"
+    },
+    {
+      "massa_corporal": 45.0,
+      "estatura": 150.0,
+      "imc": 20.0
+    },
+    {
+      "perimetro_cintura": 75.0,
+      "estatura": 150.0,
+      "rce": 0.5
+    },
+    {
+      "perimetro_cintura": 75.7,
+      "estatura": 150.0,
+      "rce": 0.5,
+      "nota": "0,5047 → 0,50"
+    },
+    {
+      "perimetro_cintura": 76.0,
+      "estatura": 150.0,
+      "rce": 0.51,
+      "nota": "0,5067 → 0,51"
+    },
+    {
+      "perimetro_cintura": 61.5,
+      "estatura": 123.0,
+      "rce": 0.5,
+      "nota": "exatamente 0,5"
+    },
+    {
+      "massa_corporal": 48.0,
+      "estatura": 160.0,
+      "imc": 18.8,
+      "nota": "exatamente 18,75 (em ponto flutuante dá 18,7499999…) → meio para cima"
+    },
+    {
+      "massa_corporal": 71.0,
+      "estatura": 200.0,
+      "imc": 17.8,
+      "nota": "exatamente 17,75 → meio para cima"
+    },
+    {
+      "perimetro_cintura": 60.6,
+      "estatura": 120.0,
+      "rce": 0.51,
+      "nota": "exatamente 0,505 (em ponto flutuante dá 0,50499…) → meio para cima"
+    },
+    {
+      "perimetro_cintura": 49.5,
+      "estatura": 100.0,
+      "rce": 0.5,
+      "nota": "exatamente 0,495 → 0,50"
+    },
+    {
+      "perimetro_cintura": 94.0,
+      "perimetro_quadril": 104.4,
+      "rcq": 0.9,
+      "nota": "94 / 104,4 = 0,9004…"
+    },
+    {
+      "perimetro_cintura": 85.0,
+      "perimetro_quadril": 100.0,
+      "rcq": 0.85,
+      "nota": "exato"
+    }
+  ],
+  "arredondamento": [
+    {
+      "valor": 2.675,
+      "casas": 2,
+      "esperado": 2.68,
+      "nota": "meio para cima, imune ao erro binário de 2.675"
+    },
+    {
+      "valor": 0.125,
+      "casas": 2,
+      "esperado": 0.13
+    },
+    {
+      "valor": 36.96,
+      "casas": 1,
+      "esperado": 37.0
+    },
+    {
+      "valor": 17.75,
+      "casas": 1,
+      "esperado": 17.8
+    },
+    {
+      "valor": 1.005,
+      "casas": 2,
+      "esperado": 1.01
+    },
+    {
+      "valor": 829.5,
+      "casas": 0,
+      "esperado": 830
+    }
+  ],
+  "faixas": [
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "F",
+      "idade": 30,
+      "valor": 18.4,
+      "faixa": "baixo_peso",
+      "nota": "OMS: < 18,5"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "F",
+      "idade": 30,
+      "valor": 18.5,
+      "faixa": "peso_normal",
+      "nota": "OMS: 18,5–24,9"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "M",
+      "idade": 45,
+      "valor": 24.9,
+      "faixa": "peso_normal"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "M",
+      "idade": 45,
+      "valor": 25.0,
+      "faixa": "sobrepeso",
+      "nota": "OMS: ≥ 25,0"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "M",
+      "idade": 45,
+      "valor": 29.9,
+      "faixa": "sobrepeso"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "M",
+      "idade": 80,
+      "valor": 30.0,
+      "faixa": "obesidade",
+      "nota": "OMS: ≥ 30,0; sem limite superior de idade"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "M",
+      "idade": 40,
+      "valor": 94.0,
+      "faixa": "abaixo_do_corte",
+      "nota": "OMS: risco aumentado só > 94"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "M",
+      "idade": 40,
+      "valor": 94.1,
+      "faixa": "risco_aumentado"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "M",
+      "idade": 40,
+      "valor": 102.0,
+      "faixa": "risco_aumentado",
+      "nota": "> 102 para o risco substancialmente aumentado"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "M",
+      "idade": 40,
+      "valor": 102.1,
+      "faixa": "risco_substancialmente_aumentado"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "F",
+      "idade": 40,
+      "valor": 80.0,
+      "faixa": "abaixo_do_corte"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "F",
+      "idade": 40,
+      "valor": 80.1,
+      "faixa": "risco_aumentado"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "perimetro_cintura",
+      "sexo": "F",
+      "idade": 40,
+      "valor": 88.1,
+      "faixa": "risco_substancialmente_aumentado"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rcq",
+      "sexo": "M",
+      "idade": 50,
+      "valor": 0.89,
+      "faixa": "abaixo_do_corte"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rcq",
+      "sexo": "M",
+      "idade": 50,
+      "valor": 0.9,
+      "faixa": "risco_substancialmente_aumentado",
+      "nota": "OMS: ≥ 0,90"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rcq",
+      "sexo": "F",
+      "idade": 50,
+      "valor": 0.84,
+      "faixa": "abaixo_do_corte"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rcq",
+      "sexo": "F",
+      "idade": 50,
+      "valor": 0.85,
+      "faixa": "risco_substancialmente_aumentado",
+      "nota": "OMS: ≥ 0,85"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rce",
+      "sexo": "F",
+      "idade": 25,
+      "valor": 0.49,
+      "faixa": "abaixo_de_0_5"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "rce",
+      "sexo": "F",
+      "idade": 25,
+      "valor": 0.5,
+      "faixa": "risco_precoce",
+      "nota": "Ashwell & Gibson: ≥ 0,5"
+    },
+    {
+      "protocolo": "adultos-oms",
+      "item": "imc",
+      "sexo": "F",
+      "idade": 19,
+      "valor": 30.0,
+      "faixa": "sem_referencia",
+      "nota": "protocolo começa aos 20 anos"
+    }
+  ],
+  "protocolo_sugerido": [
+    {
+      "idade": 5,
+      "protocolo": "registro-livre"
+    },
+    {
+      "idade": 6,
+      "protocolo": "proesp-br-2021"
+    },
+    {
+      "idade": 17,
+      "protocolo": "proesp-br-2021"
+    },
+    {
+      "idade": 18,
+      "protocolo": "registro-livre",
+      "nota": "sem protocolo com classificação para 18 e 19 anos"
+    },
+    {
+      "idade": 20,
+      "protocolo": "adultos-oms"
+    },
+    {
+      "idade": 95,
+      "protocolo": "adultos-oms"
+    }
+  ]
+}
