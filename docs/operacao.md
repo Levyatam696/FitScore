@@ -55,8 +55,9 @@ Cloudflare** e continua num servidor próprio, com HTTPS. Um Worker mínimo (`fr
    anterior — ou com um *Cloudflare Tunnel* (`cloudflared`) apontando para `http://127.0.0.1:8000`, sem abrir portas.
    Inicie o Uvicorn com `--proxy-headers --forwarded-allow-ips="*"` **apenas se** o servidor só aceitar conexões
    vindas da Cloudflare/túnel; assim o limite de tentativas de login e a auditoria registram o IP real do usuário.
-2. Em `wrangler.jsonc` (raiz), preencha `vars.FITSCORE_API_ORIGIN` com esse endereço (sem barra no fim) — ou
-   defina a variável no painel do Worker (*Settings → Variables*).
+2. Cadastre no Worker o segredo `FITSCORE_API_ORIGIN` com esse endereço (sem barra no fim):
+   `npx wrangler secret put FITSCORE_API_ORIGIN` ou no painel (*Settings → Variables and Secrets → Type: Secret*).
+   É segredo, e não variável do `wrangler.jsonc`, para que os deploys pelo Git não o apaguem.
 3. Publique **a partir da raiz do repositório** (a primeira vez pede login na conta Cloudflare):
 
    ```bash
@@ -73,6 +74,19 @@ Cloudflare** e continua num servidor próprio, com HTTPS. Um Worker mínimo (`fr
 
 **Deploy pelo Git (Workers Builds):** em *Settings → Build*, deixe **Root directory** na raiz (`/`), **Build command**
 vazio (o `wrangler.jsonc` já instala e compila) e **Deploy command** `npx wrangler deploy`.
+
+#### Backend no próprio PC (grátis): `scripts\servidor-publico.ps1`
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\servidor-publico.ps1
+```
+
+Liga o backend (banco em `data\fitscore.db`), abre um *Cloudflare Tunnel* gratuito (baixa o `cloudflared` oficial
+para `.tools\` na primeira vez, conferindo a assinatura) e grava no Worker os segredos `FITSCORE_API_ORIGIN` (endereço
+do túnel, que muda a cada início) e `FITSCORE_PROXY_SEGREDO` (guardado em `data\.proxy_segredo`). Na primeira vez pede
+login na Cloudflare pelo navegador. O site funciona para qualquer pessoa **enquanto o PC estiver ligado com a janela
+do script aberta**; fechado, o app abre mas mostra "Sem conexão com o servidor". Túneis gratuitos não têm garantia de
+disponibilidade: se cair, rode o script de novo.
 
 #### Backend num servidor na nuvem (Railway, Render, Fly.io…)
 
@@ -98,8 +112,8 @@ Passos no Railway:
 2. No serviço: *Settings → Volumes → Add Volume* com **Mount path** `/data`.
 3. *Variables*: as da tabela acima.
 4. *Settings → Networking → Generate Domain* (porta `8000`). Confira `https://<endereço>/api/saude`.
-5. Em `wrangler.jsonc`, `FITSCORE_API_ORIGIN` = esse endereço (sem barra no fim); no painel do Worker,
-   *Settings → Variables and Secrets → Add → Type: Secret*, nome `FITSCORE_PROXY_SEGREDO`. Faça commit e push.
+5. No painel do Worker, *Settings → Variables and Secrets → Add → Type: Secret*: `FITSCORE_API_ORIGIN` = esse
+   endereço (sem barra no fim) e `FITSCORE_PROXY_SEGREDO` = o mesmo valor do servidor.
 
 As cópias automáticas ficam no mesmo volume que o banco: ative também os backups de volume do provedor, se houver,
 e exporte periodicamente os dados (*Administração → Sistema → exportar avaliações*).

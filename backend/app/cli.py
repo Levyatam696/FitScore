@@ -93,7 +93,7 @@ def criar_admin(args: argparse.Namespace) -> int:
     s = get_settings()
     db = Database(s.database_url)
     db.migrar(s.backup_dir)
-    senha = args.senha or getpass.getpass("Senha (mín. 10 caracteres, letras e números): ")
+    senha = args.senha or getpass.getpass("Senha (mín. 6 caracteres): ")
     try:
         validar_forca_senha(senha)
     except ValueError as exc:

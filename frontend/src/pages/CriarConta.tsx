@@ -28,7 +28,7 @@ export default function CriarConta() {
   const hoje = hojeIso()
   const idade = nascimento && nascimento <= hoje ? idadeEm(nascimento, hoje) : null
   const precisaResponsavel = idade !== null && idade < IDADE_CONSENTIMENTO
-  const fraca = !!senha && (senha.length < 10 || !/[A-Za-z]/.test(senha) || !/\d/.test(senha))
+  const fraca = !!senha && senha.length < 6
   const completo = matricula.trim() && idade !== null && email.trim() && senha && repetir && !fraca && senha === repetir
     && (!precisaResponsavel || (responsavel.trim().length >= 3 && consentimento))
 
@@ -88,7 +88,7 @@ export default function CriarConta() {
           <Campo rotulo="E-mail" type="email" autoComplete="email" inputMode="email" value={email} onChange={e => setEmail(e.target.value)} required
             dica={precisaResponsavel ? 'Pode ser o e-mail do responsável. Ele será usado para entrar.' : 'Será usado para entrar.'} />
           <Campo rotulo="Senha" type="password" autoComplete="new-password" value={senha} onChange={e => setSenha(e.target.value)} required
-            dica="Mínimo de 10 caracteres, com letras e números." erro={fraca ? 'Senha fraca.' : null} />
+            dica="Mínimo de 6 caracteres." erro={fraca ? 'Senha fraca.' : null} />
           <Campo rotulo="Repita a senha" type="password" autoComplete="new-password" value={repetir} onChange={e => setRepetir(e.target.value)} required
             erro={repetir && repetir !== senha ? 'As senhas não conferem.' : null} />
           {erro && <Alerta tom="perigo">{erro}</Alerta>}

@@ -82,7 +82,7 @@ def test_dados_que_nao_conferem_sao_recusados_sem_revelar_qual_campo(client, ado
     assert errado_data.status_code == errado_matricula.status_code == 422
     assert errado_data.json() == errado_matricula.json()
     assert _cadastro(client, adolescente, senha="curta").status_code == 422
-    assert _cadastro(client, adolescente, senha="somenteletrasaqui").status_code == 422
+    assert _cadastro(client, adolescente, senha="12345").status_code == 422  # mínimo de 6 caracteres
 
 
 def test_menor_de_12_exige_responsavel_e_consentimento(client, app, crianca):

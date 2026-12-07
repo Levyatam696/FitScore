@@ -1,7 +1,6 @@
 """Senhas (Argon2id) e tokens de acesso (JWT HS256)."""
 from __future__ import annotations
 
-import re
 from datetime import datetime, timedelta, UTC
 
 import jwt
@@ -24,10 +23,8 @@ def verificar_senha(senha: str, senha_hash: str) -> bool:
 
 
 def validar_forca_senha(senha: str) -> None:
-    if len(senha) < 10:
-        raise ValueError("A senha deve ter pelo menos 10 caracteres.")
-    if not re.search(r"[A-Za-z]", senha) or not re.search(r"\d", senha):
-        raise ValueError("A senha deve conter letras e números.")
+    if len(senha) < 6:
+        raise ValueError("A senha deve ter pelo menos 6 caracteres.")
 
 
 def criar_token(usuario_id: str, token_versao: int, chave: str, horas: int) -> tuple[str, datetime]:

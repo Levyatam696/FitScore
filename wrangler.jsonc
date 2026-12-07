@@ -27,14 +27,12 @@
     "run_worker_first": ["/api/*"]
   },
 
-  "vars": {
-    // Endereço HTTPS público do backend FastAPI (ex.: "https://api.fitscore.exemplo.br"), sem barra no fim.
-    // Vazio = sem backend: a API responde 503 e o app mostra "Sem conexão com o servidor".
-    // Mude AQUI (não no painel): cada deploy substitui as variáveis do painel pelas deste arquivo.
-    "FITSCORE_API_ORIGIN": ""
-  },
-  // FITSCORE_PROXY_SEGREDO NÃO fica aqui: cadastre no painel do Worker como "Secret" (Settings → Variables and
-  // Secrets → Type: Secret). Segredos não são apagados pelos deploys. Deve ser igual ao do servidor na nuvem.
+  // O endereço do backend e o segredo do proxy são SEGREDOS do Worker, não variáveis deste arquivo — assim os
+  // deploys pelo Git não os apagam e o script scripts\servidor-publico.ps1 pode atualizá-los a cada início:
+  //   FITSCORE_API_ORIGIN    endereço HTTPS do backend (ex.: o túnel do seu PC), sem barra no fim
+  //   FITSCORE_PROXY_SEGREDO segredo compartilhado com o backend (cabeçalho X-FitScore-Proxy)
+  // Sem FITSCORE_API_ORIGIN a API responde 503 e o app mostra "Sem conexão com o servidor".
+  // Manualmente: npx wrangler secret put FITSCORE_API_ORIGIN   (ou no painel: Variables and Secrets → Secret)
 
   "observability": { "enabled": true }
 }

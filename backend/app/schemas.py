@@ -70,7 +70,7 @@ class TokenOut(BaseModel):
 class UsuarioCriar(Entrada):
     nome: str = Field(min_length=3, max_length=120)
     email: EmailStr
-    senha: str = Field(min_length=10, max_length=200)
+    senha: str = Field(min_length=6, max_length=200)
     papel: Literal["admin", "avaliador"] = "avaliador"
     instituicoes: list[str] = []
 
@@ -80,7 +80,7 @@ class UsuarioAtualizar(Entrada):
     papel: Literal["admin", "avaliador"] | None = None
     ativo: bool | None = None
     instituicoes: list[str] | None = None
-    nova_senha: str | None = Field(None, min_length=10, max_length=200)
+    nova_senha: str | None = Field(None, min_length=6, max_length=200)
 
 
 class CadastroAlunoIn(Entrada):
@@ -88,7 +88,7 @@ class CadastroAlunoIn(Entrada):
     matricula: str = Field(min_length=1, max_length=40)
     data_nascimento: date
     email: EmailStr
-    senha: str = Field(min_length=10, max_length=200)
+    senha: str = Field(min_length=6, max_length=200)
     responsavel_nome: str | None = Field(None, min_length=3, max_length=120)
     consentimento_responsavel: bool = False
 
@@ -104,7 +104,7 @@ class CadastroProfessorIn(Entrada):
     """Pedido de conta feito pelo próprio professor; só dá acesso depois da aprovação do administrador."""
     nome: str = Field(min_length=3, max_length=120)
     email: EmailStr
-    senha: str = Field(min_length=10, max_length=200)
+    senha: str = Field(min_length=6, max_length=200)
     solicitacao: str = Field(min_length=3, max_length=300, description="escola(s) e função, para o administrador")
 
     @field_validator("nome")
@@ -120,7 +120,7 @@ class CadastroProfissionalIn(Entrada):
     isolada das demais (ninguém mais a acessa), por isso não depende de aprovação."""
     nome: str = Field(min_length=3, max_length=120)
     email: EmailStr
-    senha: str = Field(min_length=10, max_length=200)
+    senha: str = Field(min_length=6, max_length=200)
     organizacao_nome: str = Field(min_length=2, max_length=160)
     organizacao_tipo: TipoInstituicao = "pessoal"
 
@@ -134,7 +134,7 @@ class CadastroProfissionalIn(Entrada):
 
 class TrocarSenhaIn(Entrada):
     senha_atual: str = Field(min_length=1, max_length=200)
-    nova_senha: str = Field(min_length=10, max_length=200)
+    nova_senha: str = Field(min_length=6, max_length=200)
 
 
 # ---------------------------------------------------------------- instituições

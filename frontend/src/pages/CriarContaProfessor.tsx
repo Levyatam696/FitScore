@@ -21,7 +21,7 @@ export default function CriarContaProfessor() {
 
   if (sessao) return <Navigate to="/" replace />
 
-  const fraca = !!senha && (senha.length < 10 || !/[A-Za-z]/.test(senha) || !/\d/.test(senha))
+  const fraca = !!senha && senha.length < 6
   const completo = nome.trim().length >= 3 && email.trim() && solicitacao.trim().length >= 3 && senha && !fraca && senha === repetir
 
   async function enviar(e: React.FormEvent) {
@@ -73,7 +73,7 @@ export default function CriarContaProfessor() {
               <AreaTexto rotulo="Escola e função" value={solicitacao} onChange={e => setSolicitacao(e.target.value)} maxLength={300} rows={2}
                 dica="Ex.: Escola Municipal Exemplo — professor(a) de Educação Física. Ajuda o administrador a liberar as turmas certas." />
               <Campo rotulo="Senha" type="password" autoComplete="new-password" value={senha} onChange={e => setSenha(e.target.value)} required
-                dica="Mínimo de 10 caracteres, com letras e números." erro={fraca ? 'Senha fraca.' : null} />
+                dica="Mínimo de 6 caracteres." erro={fraca ? 'Senha fraca.' : null} />
               <Campo rotulo="Repita a senha" type="password" autoComplete="new-password" value={repetir} onChange={e => setRepetir(e.target.value)} required
                 erro={repetir && repetir !== senha ? 'As senhas não conferem.' : null} />
               {erro && <Alerta tom="perigo">{erro}</Alerta>}

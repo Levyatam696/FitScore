@@ -9,7 +9,7 @@ são técnicas; as **obrigações da instituição** (base legal, informação a
 | Medida | Implementação |
 |---|---|
 | Autenticação | e-mail + senha; sessão por token JWT (HS256) com validade de 12 h (`FITSCORE_TOKEN_HORAS`) |
-| Senhas | Argon2id (`argon2-cffi`); mínimo de 10 caracteres com letras e números; nunca registradas em log |
+| Senhas | Argon2id (`argon2-cffi`); mínimo de 6 caracteres; nunca registradas em log |
 | Tentativa e erro | após 5 erros a conta fica bloqueada por 15 min; mensagem igual para "usuário não existe" e "senha errada"; tempo de resposta equivalente |
 | Revogação | trocar a senha, redefinir pelo administrador ou desativar a conta incrementa `token_versao` e **invalida todas as sessões** |
 | Papéis | **administrador** (tudo, inclusive usuários, auditoria, backups, eliminação definitiva — é o administrador **do servidor**, não de uma organização); **avaliador** (só as instituições/organizações vinculadas a ele); **aluno** (somente leitura dos próprios dados) |

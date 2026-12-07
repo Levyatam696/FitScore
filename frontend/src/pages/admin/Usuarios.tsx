@@ -80,7 +80,7 @@ function FormUsuario({ usuario, ehEu, aoFechar, aoSalvar }: { usuario: Usuario |
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
-  const senhaFraca = senha && (senha.length < 10 || !/[A-Za-z]/.test(senha) || !/\d/.test(senha))
+  const senhaFraca = senha && senha.length < 6
   const contaAluno = usuario?.papel === 'aluno' // papel e instituições fixos: a conta vê só o próprio aluno
   const pedido = !!usuario?.aguardando_aprovacao // professor que se cadastrou: aprovar (ativar) ou recusar
   const [recusando, setRecusando] = useState(false)
@@ -104,7 +104,7 @@ function FormUsuario({ usuario, ehEu, aoFechar, aoSalvar }: { usuario: Usuario |
     if (nome.trim().length < 3) return setErro('Informe o nome (mínimo 3 letras).')
     if (!usuario && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) return setErro('Informe um e-mail válido.')
     if (!usuario && !senha) return setErro('Defina uma senha inicial.')
-    if (senhaFraca) return setErro('A senha precisa de pelo menos 10 caracteres, com letras e números.')
+    if (senhaFraca) return setErro('A senha precisa de pelo menos 6 caracteres.')
     setEnviando(true)
     try {
       if (usuario) {
@@ -169,8 +169,8 @@ function FormUsuario({ usuario, ehEu, aoFechar, aoSalvar }: { usuario: Usuario |
         )}
         {!pedido && (
           <Campo rotulo={usuario ? 'Redefinir senha (opcional)' : 'Senha inicial'} type="password" autoComplete="new-password" value={senha}
-            onChange={e => setSenha(e.target.value)} erro={senhaFraca ? 'Mínimo de 10 caracteres, com letras e números.' : null}
-            dica={usuario ? 'Ao redefinir, as sessões abertas dessa pessoa são encerradas.' : 'Mínimo de 10 caracteres, com letras e números.'} />
+            onChange={e => setSenha(e.target.value)} erro={senhaFraca ? 'Mínimo de 6 caracteres.' : null}
+            dica={usuario ? 'Ao redefinir, as sessões abertas dessa pessoa são encerradas.' : 'Mínimo de 6 caracteres.'} />
         )}
         {usuario && !ehEu && !pedido && <Interruptor marcado={ativo} aoMudar={setAtivo} rotulo="Conta ativa" descricao="Contas inativas não conseguem entrar; as sessões abertas são encerradas." />}
         {erro && <Alerta tom="perigo">{erro}</Alerta>}

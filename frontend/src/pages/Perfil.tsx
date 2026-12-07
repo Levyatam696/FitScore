@@ -20,12 +20,12 @@ export default function Perfil() {
   const [pendentesSair, setPendentesSair] = useState<number | null>(null)
 
   if (!usuario) return null
-  const fraca = nova && (nova.length < 10 || !/[A-Za-z]/.test(nova) || !/\d/.test(nova))
+  const fraca = nova && nova.length < 6
 
   async function trocar(e: React.FormEvent) {
     e.preventDefault()
     setErro(null)
-    if (fraca) return setErro('A nova senha precisa de pelo menos 10 caracteres, com letras e números.')
+    if (fraca) return setErro('A nova senha precisa de pelo menos 6 caracteres.')
     if (nova !== repetir) return setErro('As senhas não conferem.')
     setEnviando(true)
     try {
@@ -73,7 +73,7 @@ export default function Perfil() {
         <form className="mt-4 space-y-4" onSubmit={trocar} noValidate>
           <Campo rotulo="Senha atual" type="password" autoComplete="current-password" value={atual} onChange={e => setAtual(e.target.value)} />
           <Campo rotulo="Nova senha" type="password" autoComplete="new-password" value={nova} onChange={e => setNova(e.target.value)}
-            dica="Mínimo de 10 caracteres, com letras e números." erro={fraca ? 'Senha fraca.' : null} />
+            dica="Mínimo de 6 caracteres." erro={fraca ? 'Senha fraca.' : null} />
           <Campo rotulo="Repita a nova senha" type="password" autoComplete="new-password" value={repetir} onChange={e => setRepetir(e.target.value)}
             erro={repetir && repetir !== nova ? 'As senhas não conferem.' : null} />
           {erro && <Alerta tom="perigo">{erro}</Alerta>}

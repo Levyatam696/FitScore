@@ -28,7 +28,7 @@ export default function CriarContaProfissional() {
 
   const pessoal = tipo === 'pessoal'
   const nomeOrganizacao = organizacao.trim() || (pessoal && nome.trim() ? `Avaliações de ${nome.trim()}` : '')
-  const fraca = !!senha && (senha.length < 10 || !/[A-Za-z]/.test(senha) || !/\d/.test(senha))
+  const fraca = !!senha && senha.length < 6
   const completo = nome.trim().length >= 3 && email.trim() && nomeOrganizacao.length >= 2 && senha && !fraca && senha === repetir
 
   async function enviar(e: React.FormEvent) {
@@ -72,7 +72,7 @@ export default function CriarContaProfissional() {
             onChange={e => setOrganizacao(e.target.value)} maxLength={160} required={!pessoal}
             placeholder={pessoal && nome.trim() ? `Avaliações de ${nome.trim()}` : undefined} />
           <Campo rotulo="Senha" type="password" autoComplete="new-password" value={senha} onChange={e => setSenha(e.target.value)} required
-            dica="Mínimo de 10 caracteres, com letras e números." erro={fraca ? 'Senha fraca.' : null} />
+            dica="Mínimo de 6 caracteres." erro={fraca ? 'Senha fraca.' : null} />
           <Campo rotulo="Repita a senha" type="password" autoComplete="new-password" value={repetir} onChange={e => setRepetir(e.target.value)} required
             erro={repetir && repetir !== senha ? 'As senhas não conferem.' : null} />
           {erro && <Alerta tom="perigo">{erro}</Alerta>}

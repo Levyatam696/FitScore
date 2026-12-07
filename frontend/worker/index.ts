@@ -41,15 +41,21 @@ export default {
     cabecalhos.set('X-Forwarded-Host', url.host)
     // Prova ao backend que a requisição passou por este Worker (o valor vindo do navegador é descartado).
     cabecalhos.delete('X-FitScore-Proxy')
-    if (env.FITSCORE_PROXY_SEGREDO) cabecalhos.set('X-FitScore-Proxy', env.FITSCORE_PROXY_SEGREDO)
+    const segredo = env.FITSCORE_PROXY_SEGREDO?.trim()
+    if (segredo) cabecalhos.set('X-FitScore-Proxy', segredo)
 
     try {
-      return await fetch(destino, {
+      const resposta = await fetch(destino, {
         method: request.method,
         headers: cabecalhos,
         body: request.method === 'GET' || request.method === 'HEAD' ? undefined : request.body,
         redirect: 'manual',
       })
+      // 520–530: erros da própria Cloudflare ao alcançar a origem (ex.: o PC/túnel do servidor está desligado).
+      if (resposta.status >= 520 && resposta.status <= 530) {
+        return erroJson(503, 'O servidor do FitScore está desligado no momento.')
+      }
+      return resposta
     } catch {
       return erroJson(502, 'Não foi possível falar com o servidor do FitScore.')
     }
