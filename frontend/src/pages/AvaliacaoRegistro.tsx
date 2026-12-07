@@ -132,6 +132,15 @@ function Registro({ av, aluno }: { av: Avaliacao; aluno: Aluno }) {
     await gravar({ nao_realizados: nr })
   }
 
+  // Celular: a faixa de etapas rola de lado; mantém a etapa atual à vista (só na horizontal, sem mexer na página).
+  const faixaEtapas = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const faixa = faixaEtapas.current
+    const ativa = faixa?.querySelector<HTMLElement>('[aria-current="step"]')
+    if (!faixa || !ativa || !window.matchMedia('screen and (width < 48rem)').matches) return
+    faixa.scrollTo({ left: ativa.parentElement!.offsetLeft - 16, behavior: 'smooth' })
+  }, [etapa])
+
   const ordem: Etapa[] = ['contexto', ...etapas.map(e => `dia${e.dia}` as Etapa), 'resumo']
   const indice = Math.max(0, ordem.indexOf(etapa))
   const diaAtual = etapas.find(e => `dia${e.dia}` === etapa)
@@ -148,11 +157,11 @@ function Registro({ av, aluno }: { av: Avaliacao; aluno: Aluno }) {
     <div className="animar-entrada">
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <Link to={`/alunos/${aluno.id}`} className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />{aluno.nome}</Link>
+          <Link to={`/alunos/${aluno.id}`} className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />{aluno.nome}</Link>
           <div className="flex items-center gap-3">
             <Avatar nome={aluno.nome} sexo={aluno.sexo} />
             <div className="min-w-0">
-              <h1 className="truncate text-[22px] font-semibold tracking-tight sm:text-2xl">Avaliação de {data(av.data_avaliacao)}</h1>
+              <h1 className="truncate text-[22px] font-semibold tracking-tight sm:text-2xl movel:whitespace-normal movel:text-xl">Avaliação de {data(av.data_avaliacao)}</h1>
               <p className="flex flex-wrap items-center gap-2 text-sm text-tinta-suave">
                 {aluno.sexo === 'F' ? 'Feminino' : 'Masculino'} · {proc.idade} anos na data
                 <Selo tom="marca">{ref.tabela.titulo}</Selo>
@@ -163,7 +172,7 @@ function Registro({ av, aluno }: { av: Avaliacao; aluno: Aluno }) {
             </div>
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="flex gap-2 movel:[&>*]:flex-1">
           <Botao variante="secundario" icone={<FileText className="size-4" />} onClick={() => navegar(`/avaliacoes/${av.id}/relatorio`)}>Relatório</Botao>
         </div>
       </div>
@@ -180,16 +189,16 @@ function Registro({ av, aluno }: { av: Avaliacao; aluno: Aluno }) {
       )}
 
       {/* etapas */}
-      <nav aria-label="Etapas" className="sem-impressao -mx-4 mb-5 overflow-x-auto px-4">
+      <nav ref={faixaEtapas} aria-label="Etapas" className="sem-impressao -mx-4 mb-5 overflow-x-auto px-4 movel:snap-x movel:scroll-px-4 movel:[scrollbar-width:none]">
         <ol className="flex min-w-max gap-2">
           {ordem.map((e, i) => {
             const st = statusEtapa(e)
             const ativa = e === etapa
             const nome = e === 'contexto' ? 'Contexto' : e === 'resumo' ? 'Resumo' : etapas.find(x => `dia${x.dia}` === e)?.rotulo ?? `Dia ${e.slice(3)}`
             return (
-              <li key={e}>
+              <li key={e} className="movel:snap-start">
                 <button onClick={() => irPara(e)} aria-current={ativa ? 'step' : undefined}
-                  className={clsx('flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium ring-1 ring-inset transition',
+                  className={clsx('flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium ring-1 ring-inset transition movel:min-h-11',
                     ativa ? 'bg-marca text-white ring-marca' : 'bg-superficie text-tinta-suave ring-borda hover:text-tinta')}>
                   <span className={clsx('grid size-5 place-items-center rounded-full text-[11px] font-bold',
                     ativa ? 'bg-superficie/20' : st === 'completa' ? 'bg-sucesso/15 text-sucesso' : st === 'parcial' ? 'bg-aviso/15 text-aviso' : 'bg-elevada text-tinta-fraca')}>
@@ -308,7 +317,7 @@ function ItemTeste({ ref_: ref, codigo, meta, proc, texto, naoRealizado, motivo,
   const passo = meta.casas_decimais ? 1 / 10 ** meta.casas_decimais : 1
 
   return (
-    <Cartao className={clsx('p-5', naoRealizado && 'bg-elevada')}>
+    <Cartao className={clsx('p-5 movel:p-4', naoRealizado && 'bg-elevada')}>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 lg:max-w-[52%]">
           <div className="flex flex-wrap items-center gap-2">
@@ -318,7 +327,7 @@ function ItemTeste({ ref_: ref, codigo, meta, proc, texto, naoRealizado, motivo,
           </div>
           <p className="mt-1 text-[13px] text-tinta-suave">{meta.anotacao}</p>
           <details className="group mt-2 text-[13px] text-tinta-suave">
-            <summary className="flex cursor-pointer list-none items-center gap-1 font-medium text-marca-texto"><Info className="size-3.5" />Como aplicar</summary>
+            <summary className="flex cursor-pointer list-none items-center gap-1 font-medium text-marca-texto movel:-my-1.5 movel:min-h-10 movel:w-fit"><Info className="size-3.5" />Como aplicar</summary>
             <p className="mt-2 leading-relaxed">{meta.procedimento}</p>
             {meta.material && <p className="mt-1.5"><b>Material:</b> {meta.material}</p>}
             {meta.video && <a href={meta.video} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 font-medium text-marca-texto hover:underline">Vídeo do PROESP-Br<ExternalLink className="size-3" /></a>}
@@ -327,7 +336,7 @@ function ItemTeste({ ref_: ref, codigo, meta, proc, texto, naoRealizado, motivo,
 
         <div className="w-full lg:w-[44%]">
           {naoRealizado ? (
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-superficie p-3 ring-1 ring-borda">
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-superficie p-3 ring-1 ring-borda movel:flex-wrap">
               <div className="flex items-center gap-2 text-sm">
                 <Ban className="size-4 text-tinta-fraca" />
                 <span><b>Não realizado</b>{motivo && <span className="text-tinta-suave"> — {motivo}</span>}</span>
@@ -347,7 +356,7 @@ function ItemTeste({ ref_: ref, codigo, meta, proc, texto, naoRealizado, motivo,
               </div>
               {ajuda === 'tentativas' && <AjudaTentativas ref_={ref} codigo={codigo} meta={meta} aoUsar={v => { aoDefinir(paraTexto(v)); setAjuda(null) }} />}
               {ajuda === 'voltas' && <AjudaVoltas aoUsar={v => { aoDefinir(String(v)); setAjuda(null) }} />}
-              <button type="button" onClick={() => setDialogoNR(true)} className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-tinta-fraca hover:text-tinta">
+              <button type="button" onClick={() => setDialogoNR(true)} className="mt-2 inline-flex items-center gap-1 text-[13px] font-medium text-tinta-fraca hover:text-tinta movel:mt-1 movel:min-h-10">
                 <Ban className="size-3.5" />Marcar como não realizado
               </button>
             </>
@@ -427,7 +436,7 @@ function AjudaVoltas({ aoUsar }: { aoUsar: (v: number) => void }) {
   return (
     <div className="mt-2 rounded-xl bg-marca/10 p-3 ring-1 ring-marca/30">
       <p className="text-xs font-medium text-marca-texto">Distância = voltas completas × perímetro + metros da última volta</p>
-      <div className="mt-2 grid grid-cols-3 gap-2">
+      <div className="mt-2 grid grid-cols-3 gap-2 movel:grid-cols-2 movel:[&>*:first-child]:col-span-2">
         <Campo rotulo={<span className="text-xs">Perímetro</span>} inputMode="decimal" sufixo="m" value={perimetro}
           onChange={e => { setPerimetro(e.target.value); localStorage.setItem('fitscore.perimetro_pista', e.target.value) }} />
         <Campo rotulo={<span className="text-xs">Voltas</span>} inputMode="numeric" value={voltas} onChange={e => setVoltas(e.target.value)} />
@@ -466,7 +475,7 @@ function Indices({ proc, ref_ }: { proc: AvaliacaoProcessada; ref_: Referencia }
         const meta = ref_.catalogo.itens[c]
         const it = proc.itens[c]
         return (
-          <Cartao key={c} className="p-5">
+          <Cartao key={c} className="p-5 movel:p-4">
             <div className="flex items-center gap-2">
               <Calculator className="size-4 text-marca-texto" />
               <h3 className="font-semibold">{meta.nome}</h3>
@@ -503,7 +512,7 @@ function Resumo({ proc, ref_, irPara, etapas }: { proc: AvaliacaoProcessada; ref
         )}
       <Cartao className="overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-sm">
+          <table className="tabela-movel w-full min-w-[560px] text-sm">
             <thead className="bg-elevada text-left text-xs uppercase tracking-wide text-tinta-fraca">
               <tr>
                 <th className="px-4 py-2.5 font-medium">Item</th><th className="px-4 py-2.5 font-medium">Resultado</th>
@@ -518,13 +527,13 @@ function Resumo({ proc, ref_, irPara, etapas }: { proc: AvaliacaoProcessada; ref
                 return (
                   <tr key={c}>
                     <td className="px-4 py-2.5 font-medium">{m.nome}</td>
-                    <td className="num px-4 py-2.5">
+                    <td data-rotulo="Resultado" className="num px-4 py-2.5">
                       {it.valor !== null ? `${numero(it.valor, m.casas_decimais)} ${m.unidade}`
                         : <span className="text-tinta-fraca">{it.status === 'nao_realizado' ? `Não realizado${it.motivo ? ` (${it.motivo})` : ''}` : it.status === 'indisponivel' ? 'Indisponível' : 'Pendente'}</span>}
                     </td>
-                    {comSaude && <td className="px-4 py-2.5"><ChipSaude status={it.saude?.status} /></td>}
-                    {comDesempenho && <td className="px-4 py-2.5"><ChipDesempenho status={it.desempenho?.status} /></td>}
-                    {comFaixas && <td className="px-4 py-2.5"><ChipFaixa faixa={it.faixa} /></td>}
+                    {comSaude && <td data-rotulo="Saúde" className="px-4 py-2.5"><ChipSaude status={it.saude?.status} /></td>}
+                    {comDesempenho && <td data-rotulo="Desempenho" className="px-4 py-2.5"><ChipDesempenho status={it.desempenho?.status} /></td>}
+                    {comFaixas && <td data-rotulo="Classificação" className="px-4 py-2.5"><ChipFaixa faixa={it.faixa} /></td>}
                   </tr>
                 )
               })}

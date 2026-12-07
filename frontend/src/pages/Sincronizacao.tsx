@@ -86,7 +86,7 @@ export default function Sincronizacao() {
         {pendentes.length ? (
           <Cartao className="mt-3 divide-y divide-borda">
             {pendentes.map(e => (
-              <div key={e.ordem} className="flex items-center gap-3 px-4 py-3 text-sm">
+              <div key={e.ordem} className="flex items-center gap-3 px-4 py-3 text-sm movel:flex-wrap movel:gap-y-1.5">
                 <CloudOff className="size-4 shrink-0 text-tinta-fraca" />
                 <span className="min-w-0 flex-1 truncate">{e.operacao === 'excluir' ? 'Excluir: ' : ''}{e.rotulo}</span>
                 <Selo>{ENTIDADE[e.entidade]}</Selo>
@@ -133,7 +133,7 @@ function CartaoConflito({ c }: { c: Conflito }) {
         <p className="text-[13px] text-tinta-suave">{c.mensagem}</p>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[480px] text-sm">
+        <table className="tabela-movel w-full min-w-[480px] text-sm">
           <thead className="text-left text-xs uppercase tracking-wide text-tinta-fraca">
             <tr>
               <th className="px-4 py-2 font-medium">Campo</th>
@@ -145,14 +145,14 @@ function CartaoConflito({ c }: { c: Conflito }) {
             {c.campos.map(k => (
               <tr key={k}>
                 <td className="px-4 py-2 font-medium">{nomeCampo(k)}</td>
-                <td className="px-4 py-2">{mostrar(local[k])}</td>
-                <td className="px-4 py-2">{mostrar(servidor[k])}</td>
+                <td data-rotulo="Neste aparelho" className="px-4 py-2">{mostrar(local[k])}</td>
+                <td data-rotulo="No servidor" className="px-4 py-2">{mostrar(servidor[k])}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="flex flex-wrap justify-end gap-2 border-t border-borda bg-elevada/60 px-4 py-3">
+      <div className="flex flex-wrap justify-end gap-2 border-t border-borda bg-elevada/60 px-4 py-3 movel:[&>*]:flex-1">
         <Botao variante="secundario" tamanho="sm" carregando={ocupado} onClick={() => resolver('servidor')}>Manter a do servidor</Botao>
         <Botao tamanho="sm" carregando={ocupado} onClick={() => resolver('minha')}>Manter a minha</Botao>
       </div>

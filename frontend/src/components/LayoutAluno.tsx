@@ -11,7 +11,7 @@ export function LayoutAluno() {
   const { usuario, sair } = useSessao()
   const navegar = useNavigate()
   const link = ({ isActive }: { isActive: boolean }) => clsx(
-    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors [&>svg]:size-4',
+    'inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors [&>svg]:size-4 movel:min-h-10 movel:min-w-10 movel:justify-center',
     isActive ? 'bg-white/[0.07] text-white [&>svg]:text-marca' : 'text-tinta-fraca hover:bg-white/[0.04] hover:text-tinta',
   )
   return (
@@ -27,7 +27,7 @@ export function LayoutAluno() {
           <div className="ml-auto flex items-center gap-2">
             <span className="hidden items-center gap-2 text-sm text-tinta-suave md:flex"><Avatar nome={usuario?.nome ?? '?'} tamanho="sm" />{usuario?.nome}</span>
             <button onClick={async () => { await sair(true); navegar('/entrar') }}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-tinta-fraca transition-colors hover:bg-white/[0.04] hover:text-tinta">
+              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-tinta-fraca transition-colors hover:bg-white/[0.04] hover:text-tinta movel:min-h-10 movel:min-w-10 movel:justify-center">
               <LogOut className="size-4" /><span className="hidden sm:inline">Sair</span>
             </button>
           </div>

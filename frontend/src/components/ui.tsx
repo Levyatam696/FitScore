@@ -42,8 +42,8 @@ export const Botao = forwardRef<HTMLButtonElement, BotaoProps>(function Botao(
         'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-controle)] font-semibold tracking-[-0.005em]',
         'transition-[background-color,color,box-shadow,transform] duration-150 ease-suave active:scale-[0.98]',
         'disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100 [&_svg]:shrink-0',
-        tamanho === 'sm' && 'h-8 px-3 text-[13px]',
-        tamanho === 'md' && 'h-10 px-4 text-sm',
+        tamanho === 'sm' && 'h-8 px-3 text-[13px] movel:h-10 movel:min-w-10',
+        tamanho === 'md' && 'h-10 px-4 text-sm movel:h-11 movel:min-w-11',
         tamanho === 'lg' && 'h-12 px-5 text-[15px]',
         VARIANTES[variante],
         className,
@@ -125,7 +125,7 @@ export function AreaTexto({ rotulo, erro, dica, className, id, ...resto }: Campo
 export function Interruptor({ marcado, aoMudar, rotulo, descricao }: { marcado: boolean; aoMudar: (v: boolean) => void; rotulo: ReactNode; descricao?: ReactNode }) {
   const id = useId()
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex items-start gap-3 movel:min-h-11">
       <button
         id={id}
         type="button"
@@ -170,13 +170,14 @@ export function TituloSecao({ titulo, descricao, acao, icone, className }: { tit
 
 export function CabecalhoPagina({ titulo, subtitulo, acoes, voltar }: { titulo: ReactNode; subtitulo?: ReactNode; acoes?: ReactNode; voltar?: ReactNode }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between movel:mb-5">
       <div className="min-w-0">
         {voltar}
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-tinta sm:text-[30px]">{titulo}</h1>
-        {subtitulo && <p className="mt-1.5 text-[15px] text-tinta-suave">{subtitulo}</p>}
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-tinta sm:text-[30px] movel:text-[24px]">{titulo}</h1>
+        {subtitulo && <p className="mt-1.5 text-[15px] text-tinta-suave movel:text-sm movel:leading-relaxed">{subtitulo}</p>}
       </div>
-      {acoes && <div className="flex flex-wrap items-center gap-2">{acoes}</div>}
+      {/* No celular as ações ocupam a largura toda, repartidas entre si. */}
+      {acoes && <div className="flex flex-wrap items-center gap-2 movel:[&>*]:flex-1">{acoes}</div>}
     </div>
   )
 }
@@ -191,7 +192,8 @@ export function Selo({ children, tom = 'neutro', className }: { children: ReactN
     sucesso: 'bg-sucesso/10 text-sucesso ring-sucesso/25',
     info: 'bg-info/10 text-info ring-info/25',
   }
-  return <span className={clsx('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset', tons[tom], className)}>{children}</span>
+  // No celular o texto pode quebrar (títulos de protocolo longos não empurram a página para o lado).
+  return <span className={clsx('inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset movel:max-w-full movel:whitespace-normal', tons[tom], className)}>{children}</span>
 }
 
 const CHIP_BASE = 'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-semibold ring-1 ring-inset'
@@ -254,13 +256,14 @@ export function Alerta({ tom = 'info', titulo, children, className, acao }: { to
   } as const
   const [cls, Icone, cor] = cfg[tom]
   return (
-    <div role={tom === 'perigo' ? 'alert' : 'status'} className={clsx('flex gap-3 rounded-xl p-3.5 text-sm text-tinta ring-1 ring-inset', cls, className)}>
+    <div role={tom === 'perigo' ? 'alert' : 'status'} className={clsx('flex gap-3 rounded-xl p-3.5 text-sm text-tinta ring-1 ring-inset movel:flex-wrap', cls, className)}>
       <Icone className={clsx('mt-0.5 size-[18px] shrink-0', cor)} aria-hidden />
       <div className="min-w-0 flex-1">
         {titulo && <p className="font-semibold">{titulo}</p>}
         {children && <div className={clsx(titulo && 'mt-0.5', 'leading-relaxed text-tinta-suave')}>{children}</div>}
       </div>
-      {acao}
+      {/* "contents" = sem caixa própria no desktop; no celular a ação desce para uma linha inteira, alinhada ao texto. */}
+      {acao && <div className="contents movel:block movel:basis-full movel:pl-[30px]">{acao}</div>}
     </div>
   )
 }
@@ -315,7 +318,8 @@ export function Processando({ texto = 'Processando…' }: { texto?: string }) {
 // ---------------------------------------------------------------- navegação interna
 export function Abas<T extends string>({ abas, ativa, aoMudar }: { abas: { id: T; rotulo: ReactNode; contador?: number }[]; ativa: T; aoMudar: (id: T) => void }) {
   return (
-    <div role="tablist" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-afundada p-1 ring-1 ring-inset ring-borda">
+    // Celular: ocupa a largura toda; as abas se repartem o espaço e, se não couberem, a faixa rola de lado.
+    <div role="tablist" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-afundada p-1 ring-1 ring-inset ring-borda movel:flex movel:w-full movel:snap-x movel:[scrollbar-width:none]">
       {abas.map(a => (
         <button
           key={a.id}
@@ -324,6 +328,7 @@ export function Abas<T extends string>({ abas, ativa, aoMudar }: { abas: { id: T
           onClick={() => aoMudar(a.id)}
           className={clsx(
             'relative flex items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-sm font-medium transition-[background-color,color,box-shadow] duration-150',
+            'movel:min-h-10 movel:flex-1 movel:snap-start movel:justify-center movel:px-3',
             ativa === a.id ? 'bg-elevada text-tinta shadow-cartao' : 'text-tinta-fraca hover:bg-white/[0.03] hover:text-tinta',
           )}
         >
@@ -353,16 +358,18 @@ export function Dialogo({ aberto, aoFechar, titulo, children, acoes, largura = '
       ref={ref}
       onClose={aoFechar}
       onClick={e => { if (e.target === ref.current) aoFechar() }}
-      className={clsx('m-auto w-[calc(100%-2rem)] rounded-2xl bg-superficie p-0 text-tinta shadow-flutuante', largura)}
+      // Celular: folha que sobe da borda inferior, na largura da tela, com espaço para a barra do sistema.
+      className={clsx('m-auto w-[calc(100%-2rem)] rounded-2xl bg-superficie p-0 text-tinta shadow-flutuante', largura,
+        'movel:mb-0 movel:w-full movel:max-w-none movel:rounded-b-none')}
     >
       {aberto && (
         <div>
-          <div className="flex items-start justify-between gap-4 px-5 pb-3 pt-5 sm:px-6">
-            <h2 className="text-lg font-semibold tracking-[-0.015em]">{titulo}</h2>
-            <button onClick={aoFechar} className="-mr-1 rounded-lg p-1 text-tinta-fraca transition hover:bg-white/[0.06] hover:text-tinta" aria-label="Fechar"><X className="size-5" /></button>
+          <div className="flex items-start justify-between gap-4 px-5 pb-3 pt-5 sm:px-6 movel:pr-3 movel:pt-3.5">
+            <h2 className="text-lg font-semibold tracking-[-0.015em] movel:pt-2">{titulo}</h2>
+            <button onClick={aoFechar} className="-mr-1 rounded-lg p-1 text-tinta-fraca transition hover:bg-white/[0.06] hover:text-tinta movel:mr-0 movel:p-2.5" aria-label="Fechar"><X className="size-5" /></button>
           </div>
-          <div className="max-h-[70vh] overflow-y-auto px-5 pb-5 pt-1 sm:px-6">{children}</div>
-          {acoes && <div className="flex flex-wrap justify-end gap-2 border-t border-borda bg-afundada/60 px-5 py-3.5 sm:px-6">{acoes}</div>}
+          <div className="max-h-[70vh] overflow-y-auto px-5 pb-5 pt-1 sm:px-6 movel:max-h-[calc(85dvh-9rem)] movel:overscroll-contain">{children}</div>
+          {acoes && <div className="flex flex-wrap justify-end gap-2 border-t border-borda bg-afundada/60 px-5 py-3.5 sm:px-6 movel:pb-[max(0.875rem,env(safe-area-inset-bottom))] movel:[&>*]:flex-1">{acoes}</div>}
         </div>
       )}
     </dialog>

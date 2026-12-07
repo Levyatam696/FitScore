@@ -57,7 +57,7 @@ export default function Referencias() {
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Abas<Aba> ativa={aba} aoMudar={setAba} abas={abas} />
         {(aba === 'saude' || aba === 'desempenho') && (
-          <div className="flex gap-2">
+          <div className="flex gap-2 movel:[&>*]:w-auto movel:[&>*]:min-w-0 movel:[&>*]:flex-1 movel:[&>*:first-child:not(:last-child)]:flex-[1.6]">
             {aba === 'desempenho' && (
               <Selecao aria-label="Teste" value={teste} onChange={e => setTeste(e.target.value)} className="w-64">
                 {testes.map(c => <option key={c} value={c}>{ref.catalogo.itens[c].nome}</option>)}
@@ -74,7 +74,7 @@ export default function Referencias() {
       {aba === 'saude' && (
         <Cartao className="overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-sm">
+            <table className="tabela-movel w-full min-w-[720px] text-sm">
               <thead className="bg-elevada text-xs text-tinta-fraca">
                 <tr>
                   <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide">Idade</th>
@@ -91,7 +91,7 @@ export default function Referencias() {
                   <tr key={i} className="hover:bg-white/[0.04]">
                     <td className="whitespace-nowrap px-4 py-2 font-medium">{i} anos</td>
                     {Object.entries(t.saude.criterios).map(([c, cr]) => (
-                      <td key={c} className="num px-3 py-2 text-right">{numero(cr.cortes[sexo][i], casas(c))}</td>
+                      <td key={c} data-rotulo={`${cr.nome} (risco se ${cr.risco_quando === 'acima' ? '>' : '<'})`} className="num px-3 py-2 text-right">{numero(cr.cortes[sexo][i], casas(c))}</td>
                     ))}
                   </tr>
                 ))}
@@ -112,7 +112,7 @@ export default function Referencias() {
         return (
           <Cartao className="overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] text-sm">
+              <table className="tabela-movel w-full min-w-[640px] text-sm">
                 <thead className="bg-elevada text-xs uppercase tracking-wide text-tinta-fraca">
                   <tr>
                     <th className="px-4 py-2.5 text-left font-medium">Idade</th>
@@ -127,8 +127,8 @@ export default function Referencias() {
                     return (
                       <tr key={i} className="hover:bg-white/[0.04]">
                         <td className="whitespace-nowrap px-4 py-2 font-medium">{i} anos</td>
-                        <td className="num px-3 py-2 text-right text-tinta-suave">{cr.sentido === 'maior_melhor' ? '<' : '>'} {numero(limiteFraco, casas(teste))}</td>
-                        {ordem.map(c => <td key={c} className="num px-3 py-2 text-right">{numero(cortes[c], casas(teste))}</td>)}
+                        <td data-rotulo="Fraco" className="num px-3 py-2 text-right text-tinta-suave">{cr.sentido === 'maior_melhor' ? '<' : '>'} {numero(limiteFraco, casas(teste))}</td>
+                        {ordem.map(c => <td key={c} data-rotulo={`${ROTULO_DESEMPENHO[c]} (${sinal})`} className="num px-3 py-2 text-right">{numero(cortes[c], casas(teste))}</td>)}
                       </tr>
                     )
                   })}
@@ -145,7 +145,7 @@ export default function Referencias() {
       {aba === 'faixas' && (
         <div className="grid gap-4 lg:grid-cols-2">
           {Object.entries(t.faixas).map(([c, cr]) => (
-            <Cartao key={c} className="p-5">
+            <Cartao key={c} className="p-5 movel:p-4">
               <h2 className="text-base font-semibold">{ref.catalogo.itens[c].nome}</h2>
               <p className="text-xs text-tinta-fraca">Fonte: {cr.fonte}</p>
               {(cr.por_sexo ? (['F', 'M'] as const) : (['todos'] as const)).map(chave => {
@@ -173,9 +173,9 @@ export default function Referencias() {
         <Cartao className="overflow-hidden">
           <ul className="divide-y divide-borda text-sm">
             {Object.entries(ref.catalogo.itens).map(([c, m]) => (
-              <li key={c} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
+              <li key={c} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 movel:flex-col movel:items-start movel:gap-0.5 movel:py-3">
                 <span><b className="font-medium">{m.nome}</b>{m.capacidade && <span className="text-tinta-fraca"> · {m.capacidade}</span>}</span>
-                <span className="text-tinta-suave">{m.unidade || 'razão'} · {classificados.has(c) ? 'classificado' : 'sem classificação'}{m.origem === 'fitscore' ? ' · sem procedimento padronizado' : ''}</span>
+                <span className="text-tinta-suave movel:text-[13px]">{m.unidade || 'razão'} · {classificados.has(c) ? 'classificado' : 'sem classificação'}{m.origem === 'fitscore' ? ' · sem procedimento padronizado' : ''}</span>
               </li>
             ))}
           </ul>

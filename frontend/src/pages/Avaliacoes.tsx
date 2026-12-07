@@ -68,7 +68,8 @@ export default function Avaliacoes() {
           <Botao icone={<Plus className="size-4" />} onClick={() => navegar('/avaliacoes/nova')}>Nova avaliação</Botao>
         </>} />
       <Cartao>
-        <div className="grid gap-3 border-b border-borda p-4 sm:grid-cols-2 lg:grid-cols-5">
+        {/* Celular: um filtro por linha (datas e textos longos não cabem em meia largura). */}
+        <div className="grid gap-3 border-b border-borda p-4 sm:grid-cols-2 lg:grid-cols-5 movel:grid-cols-1 movel:gap-2.5">
           <Selecao aria-label="Instituição" value={inst} onChange={e => definir('inst', e.target.value)}>
             <option value="">Todas as organizações</option>
             {instituicoes.map(i => <option key={i.id} value={i.id}>{i.nome}</option>)}
@@ -92,8 +93,9 @@ export default function Avaliacoes() {
               const r = a.processada?.resumo
               return (
                 <li key={a.avaliacao.id}>
-                  <Link to={`/avaliacoes/${a.avaliacao.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-white/[0.04] sm:gap-4">
-                    <Avatar nome={a.aluno.nome} sexo={a.aluno.sexo} />
+                  {/* Celular: grade avatar | nome e data | seta; os selos descem para baixo do nome, que fica com a largura toda. */}
+                  <Link to={`/avaliacoes/${a.avaliacao.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-white/[0.04] sm:gap-4 movel:grid movel:grid-cols-[auto_minmax(0,1fr)_auto] movel:gap-x-3 movel:gap-y-1.5">
+                    <span className="contents movel:row-span-2 movel:block movel:self-start"><Avatar nome={a.aluno.nome} sexo={a.aluno.sexo} /></span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
                         <span className="truncate text-[15px] font-medium">{a.aluno.nome}</span>
@@ -103,11 +105,11 @@ export default function Avaliacoes() {
                         {data(a.avaliacao.data_avaliacao)}{a.processada && ` · ${a.processada.idade} anos`}{a.instituicao && ` · ${a.instituicao.nome}`}
                       </span>
                     </span>
-                    <span className="flex flex-col items-end gap-1">
+                    <span className="flex flex-col items-end gap-1 movel:col-start-2 movel:row-start-2 movel:flex-row movel:flex-wrap movel:items-center movel:empty:hidden">
                       {r && (r.completa ? <Selo tom="sucesso">Completa</Selo> : <Selo tom="aviso">{r.registrados + r.nao_realizados}/{r.total_itens}</Selo>)}
                       {r && (r.saude_risco ? <ChipSaude status="risco" compacto /> : null)}
                     </span>
-                    <ChevronRight className="size-4 text-tinta-fraca" />
+                    <ChevronRight className="size-4 text-tinta-fraca movel:col-start-3 movel:row-span-2 movel:row-start-1 movel:self-center" />
                   </Link>
                 </li>
               )

@@ -44,7 +44,7 @@ export default function AdminUsuarios() {
                         {u.aguardando_aprovacao ? <Selo tom="aviso">Aguardando aprovação</Selo> : !u.ativo && <Selo tom="perigo">Inativo</Selo>}
                         {u.id === eu?.id && <Selo tom="info">Você</Selo>}
                       </p>
-                      <p className="truncate text-[13px] text-tinta-fraca">
+                      <p className="truncate text-[13px] text-tinta-fraca movel:whitespace-normal movel:break-words">
                         {u.email} · {u.aguardando_aprovacao
                           ? `pedido em ${u.criado_em ? dataHora(u.criado_em) : '—'}`
                           : `último acesso: ${(u.ultimo_acesso ?? u.ultimo_login) ? dataHora((u.ultimo_acesso ?? u.ultimo_login)!) : 'nunca'}`}
@@ -156,10 +156,10 @@ function FormUsuario({ usuario, ehEu, aoFechar, aoSalvar }: { usuario: Usuario |
         {papel === 'avaliador' && (
           <fieldset>
             <legend className="rotulo">Instituições</legend>
-            <div className="max-h-48 space-y-1 overflow-y-auto rounded-xl p-2 ring-1 ring-borda">
+            <div className="max-h-48 space-y-1 overflow-y-auto rounded-xl p-2 ring-1 ring-borda movel:max-h-60 movel:space-y-0 movel:overscroll-contain">
               {insts?.length ? insts.map(i => (
-                <label key={i.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm hover:bg-white/[0.04]">
-                  <input type="checkbox" className="size-4 accent-marca" checked={vinculos.includes(i.id)}
+                <label key={i.id} className="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm hover:bg-white/[0.04] movel:min-h-11 movel:gap-3 movel:text-[15px]">
+                  <input type="checkbox" className="size-4 accent-marca movel:size-5 movel:shrink-0" checked={vinculos.includes(i.id)}
                     onChange={e => setVinculos(e.target.checked ? [...vinculos, i.id] : vinculos.filter(v => v !== i.id))} />
                   {i.nome}
                 </label>

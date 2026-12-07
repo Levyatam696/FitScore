@@ -75,7 +75,7 @@ export default function NovaAvaliacao() {
   return (
     <div className="animar-entrada mx-auto max-w-3xl">
       <CabecalhoPagina
-        voltar={<Link to="/avaliacoes" className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />Avaliações</Link>}
+        voltar={<Link to="/avaliacoes" className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />Avaliações</Link>}
         titulo="Nova avaliação" subtitulo="Escolha a pessoa avaliada, a data e o protocolo. Os testes podem ser registrados aos poucos, em mais de um encontro." />
 
       <Cartao className="p-5 sm:p-6">
@@ -103,10 +103,10 @@ export default function NovaAvaliacao() {
                 </Selecao>
               )}
             </div>
-            <ul className="mt-3 max-h-80 divide-y divide-borda overflow-y-auto rounded-xl ring-1 ring-borda">
+            <ul className="mt-3 max-h-80 divide-y divide-borda overflow-y-auto rounded-xl ring-1 ring-borda movel:max-h-[55dvh] movel:overscroll-contain">
               {candidatos.map(a => (
                 <li key={a.id}>
-                  <button type="button" onClick={() => setAlunoId(a.id)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-white/[0.04]">
+                  <button type="button" onClick={() => setAlunoId(a.id)} className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-white/[0.04] movel:py-3">
                     <Avatar nome={a.nome} sexo={a.sexo} tamanho="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">{a.nome}</span>
@@ -172,11 +172,11 @@ export default function NovaAvaliacao() {
             {etapas.map(e => (
               <div key={e.dia}>
                 <p className="text-xs font-semibold uppercase tracking-wide text-tinta-fraca">{e.rotulo ?? `Dia ${e.dia}`}</p>
-                <ul className="mt-1.5 space-y-1">
+                <ul className="mt-1.5 space-y-1 movel:space-y-0">
                   {e.itens.map(c => (
                     <li key={c}>
-                      <label className="flex items-center gap-2 text-sm">
-                        <input type="checkbox" className="size-4 accent-marca" checked={!desmarcados.has(c)} onChange={() => alternar(c)} />
+                      <label className="flex items-center gap-2 text-sm movel:min-h-10 movel:gap-3 movel:text-[15px]">
+                        <input type="checkbox" className="size-4 accent-marca movel:size-5 movel:shrink-0" checked={!desmarcados.has(c)} onChange={() => alternar(c)} />
                         {ref.catalogo.itens[c].nome}
                       </label>
                     </li>
@@ -189,7 +189,7 @@ export default function NovaAvaliacao() {
         </fieldset>
       </Cartao>
 
-      <div className="mt-6 flex justify-end gap-2">
+      <div className="mt-6 flex justify-end gap-2 movel:[&>*]:flex-1">
         <Botao variante="secundario" onClick={() => navegar(-1)}>Cancelar</Botao>
         <Botao icone={<Check className="size-4" />} disabled={!aluno || dataInvalida || semItens} carregando={criando} onClick={criar}>
           {mesmaData ? 'Criar mesmo assim' : 'Iniciar avaliação'}

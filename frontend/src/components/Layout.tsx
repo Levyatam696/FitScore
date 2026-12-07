@@ -28,7 +28,7 @@ function Navegacao({ itens, aoNavegar }: { itens: Item[]; aoNavegar?: () => void
             end={i.fim}
             onClick={aoNavegar}
             className={({ isActive }) => clsx(
-              'group relative flex h-9 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium transition-colors duration-150',
+              'group relative flex h-9 items-center gap-3 rounded-lg px-3 text-[13.5px] font-medium transition-colors duration-150 movel:h-11 movel:text-[15px]',
               isActive ? 'bg-white/[0.06] text-white' : 'text-tinta-fraca hover:bg-white/[0.035] hover:text-tinta',
             )}
           >
@@ -153,9 +153,9 @@ export function Layout() {
   }
 
   const barraLateral = (
-    <div className="flex h-full flex-col border-r border-white/[0.06] bg-fundo px-3 pb-3 pt-5">
+    <div className="flex h-full flex-col border-r border-white/[0.06] bg-fundo px-3 pb-3 pt-5 movel:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <div className="px-2.5"><Marca /></div>
-      <nav className="mt-9 flex-1 space-y-7 overflow-y-auto pr-0.5" aria-label="Navegação principal">
+      <nav className="mt-9 flex-1 space-y-7 overflow-y-auto pr-0.5 movel:mt-7 movel:space-y-6 movel:overscroll-contain" aria-label="Navegação principal">
         <Navegacao itens={principais} />
         <div>
           <p className="sobrescrito mb-2 px-3">Recursos</p>
@@ -176,7 +176,7 @@ export function Layout() {
             <span className="block text-[11.5px] text-tinta-fraca">{usuario ? ROTULO_PAPEL[usuario.papel] : ''}</span>
           </span>
         </NavLink>
-        <button onClick={() => fazerSaida()} className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-tinta-fraca transition-colors hover:bg-white/[0.04] hover:text-tinta">
+        <button onClick={() => fazerSaida()} className="mt-0.5 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] font-medium text-tinta-fraca transition-colors hover:bg-white/[0.04] hover:text-tinta movel:min-h-11 movel:text-sm">
           <LogOut className="size-4" /> Sair
         </button>
       </div>
@@ -193,14 +193,14 @@ export function Layout() {
           <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" onClick={() => setMenuAberto(false)} />
           <div className="animar-gaveta absolute inset-y-0 left-0 w-72 max-w-[85%] shadow-flutuante">
             {barraLateral}
-            <button className="absolute right-3 top-5 rounded-lg p-1.5 text-tinta-fraca transition hover:bg-white/[0.06] hover:text-tinta" onClick={() => setMenuAberto(false)} aria-label="Fechar menu"><X className="size-5" /></button>
+            <button className="absolute right-3 top-5 rounded-lg p-1.5 text-tinta-fraca transition hover:bg-white/[0.06] hover:text-tinta movel:right-2 movel:top-3.5 movel:p-2.5" onClick={() => setMenuAberto(false)} aria-label="Fechar menu"><X className="size-5" /></button>
           </div>
         </div>
       )}
 
       <header className="sem-impressao sticky top-0 z-20 border-b border-white/[0.06] bg-fundo/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-10">
-          <button className="-ml-1.5 rounded-lg p-1.5 text-tinta-suave transition hover:bg-white/[0.06] hover:text-tinta lg:hidden" onClick={() => setMenuAberto(true)} aria-label="Abrir menu"><Menu className="size-5" /></button>
+          <button className="-ml-1.5 rounded-lg p-1.5 text-tinta-suave transition hover:bg-white/[0.06] hover:text-tinta lg:hidden movel:-ml-2.5 movel:p-2.5" onClick={() => setMenuAberto(true)} aria-label="Abrir menu"><Menu className="size-5" /></button>
           <span className="lg:hidden"><Marca compacta /></span>
           {atual && (
             <p className="hidden items-center gap-2 text-[13px] font-medium text-tinta-fraca lg:flex">
@@ -264,7 +264,7 @@ function ItemInferior({ item }: { item: Item }) {
       {({ isActive }) => (<>
         <span aria-hidden className={clsx('absolute top-0 h-[2px] w-6 rounded-b-full bg-marca transition-opacity', isActive ? 'opacity-100' : 'opacity-0')} />
         <span className={clsx('[&>svg]:size-5', isActive && 'text-marca')}>{item.icone}</span>
-        <span className="max-w-full truncate px-1">{item.curto ?? item.rotulo}</span>
+        <span className="max-w-full truncate px-1 movel:px-0 movel:tracking-[-0.01em]">{item.curto ?? item.rotulo}</span>
       </>)}
     </NavLink>
   )

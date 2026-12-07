@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/inter';
 
+/* Celular: telas com menos de 768 px. Só "screen": a impressão (A4 tem ~700 px úteis) e o desktop ficam intocados.
+   Use `movel:` nas classes (ex.: movel:h-11) e o bloco "Celular" no fim deste arquivo para regras estruturais. */
+@custom-variant movel (@media screen and (width < 48rem));
+
 /* ==========================================================================================
    FitScore — sistema de design
    Paleta 60/30/10: Pure Black #050505 (fundo) · Dark Surface #141414 (superfícies) · Blood Red #E10620 (destaque).
@@ -223,3 +227,34 @@ dialog[open] { animation: surgir 0.2s var(--ease-suave) both; }
   font-family: var(--font-sans);
 }
 [data-sonner-toaster] [data-sonner-toast] [data-button] { background: var(--color-marca) !important; color: #fff !important; border-radius: 8px !important; font-weight: 600; }
+
+/* ==========================================================================================
+   Celular (< 768 px, só tela). Regras fora de @layer: vencem as utilitárias sem !important.
+   ========================================================================================== */
+@media screen and (width < 48rem) {
+  /* Toque: sem atraso de duplo toque e sem o realce azul padrão (o foco visível continua). */
+  a, button, summary, label, select, input, textarea, [role='tab'], [role='switch'] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+  /* Campos: 16 px evita o zoom automático do iOS ao focar; 44 px de altura para o toque. */
+  .campo { font-size: 16px; min-height: 2.75rem; }
+
+  /* Tabelas → cartões. Cada <tr> vira um bloco; cada <td data-rotulo="…"> mostra o rótulo da coluna à esquerda
+     e o valor à direita. A célula sem data-rotulo é o título do cartão. O <thead> continua para leitores de tela. */
+  .tabela-movel { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  .tabela-movel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tabela-movel tbody { display: block; }
+  .tabela-movel tr { display: block; padding: 0.75rem 1rem; }
+  .tabela-movel td { display: flow-root; padding: 0.3rem 0; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+  .tabela-movel td[data-rotulo]::before {
+    content: attr(data-rotulo);
+    float: left; max-width: 55%; margin-right: 0.75rem; padding-top: 0.15em;
+    text-align: left; font-size: 11px; font-weight: 600; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--color-tinta-fraca); overflow-wrap: normal;
+  }
+  .tabela-movel td:not([data-rotulo]) { padding-top: 0; padding-bottom: 0.35rem; text-align: left; font-size: 15px; font-weight: 600; }
+  .tabela-movel td[colspan] { padding: 2rem 0; text-align: center; font-weight: 400; }
+  .tabela-movel td:empty { display: none; }
+  /* Conteúdo longo (ex.: JSON da auditoria): rótulo em cima, valor na linha inteira, alinhado à esquerda. */
+  .tabela-movel td.celula-bloco { text-align: left; }
+  .tabela-movel td.celula-bloco::before { float: none; display: block; max-width: none; margin: 0 0 0.25rem; font-family: var(--font-sans); }
+}

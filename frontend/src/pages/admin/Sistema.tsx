@@ -60,7 +60,7 @@ export default function AdminSistema() {
               <div><dt className="text-tinta-fraca">Tabela</dt><dd>{info.referencia.titulo}</dd></div>
               <div><dt className="text-tinta-fraca">Versão</dt><dd>{info.referencia.versao}</dd></div>
               <div><dt className="text-tinta-fraca">Identificador</dt><dd className="font-mono text-[13px]">{info.referencia.tabela}</dd></div>
-              <div><dt className="text-tinta-fraca">Hash do conteúdo</dt><dd className="font-mono text-[13px]">{info.referencia.hash.slice(0, 16)}…
+              <div><dt className="text-tinta-fraca">Hash do conteúdo</dt><dd className="font-mono text-[13px] movel:flex movel:flex-wrap movel:items-center movel:gap-y-1">{info.referencia.hash.slice(0, 16)}…
                 {refLocal.versao === info.referencia.hash ? <Selo tom="sucesso" className="ml-2">igual neste aparelho</Selo> : <Selo tom="aviso" className="ml-2">aparelho usa outra cópia</Selo>}</dd></div>
               <div className="sm:col-span-2"><dt className="text-tinta-fraca">Tabelas disponíveis no servidor</dt><dd>{info.referencia.disponiveis.join(', ')}</dd></div>
             </dl>
@@ -87,8 +87,8 @@ export default function AdminSistema() {
             {info.backups.length ? (
               <ul className="mt-4 divide-y divide-borda rounded-xl ring-1 ring-borda">
                 {info.backups.map(b => (
-                  <li key={b.arquivo} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
-                    <span className="font-mono text-[13px]">{b.arquivo}</span>
+                  <li key={b.arquivo} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm movel:flex-col movel:items-start movel:gap-0.5 movel:py-3">
+                    <span className="font-mono text-[13px] movel:break-all">{b.arquivo}</span>
                     <span className="text-tinta-fraca">{dataHora(b.criado_em)} · {(b.tamanho_bytes / 1024).toLocaleString('pt-BR', { maximumFractionDigits: 0 })} KB</span>
                   </li>
                 ))}

@@ -63,7 +63,8 @@ export default function Alunos() {
           acao={<Botao onClick={() => navegar('/instituicoes?nova=1')}>Cadastrar instituição</Botao>} /></Cartao>
       ) : (
         <Cartao>
-          <div className="grid gap-3 border-b border-borda p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_0.8fr]">
+          {/* Celular: um filtro por linha (as opções são textos longos). */}
+          <div className="grid gap-3 border-b border-borda p-4 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_0.8fr] movel:grid-cols-1 movel:gap-2.5">
             <div className="relative">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-tinta-fraca" />
               <Campo aria-label="Buscar por nome ou matrícula" placeholder="Buscar por nome ou matrícula" value={busca}
@@ -84,8 +85,8 @@ export default function Alunos() {
             </Selecao>
           </div>
           <div className="flex items-center justify-end border-b border-borda px-4 py-2 text-[13px] text-tinta-suave">
-            <label className="flex cursor-pointer items-center gap-2">
-              <input type="checkbox" className="size-4 accent-marca" checked={mostrarInativos} onChange={e => setMostrarInativos(e.target.checked)} />
+            <label className="flex cursor-pointer items-center gap-2 movel:min-h-10 movel:gap-2.5">
+              <input type="checkbox" className="size-4 accent-marca movel:size-5" checked={mostrarInativos} onChange={e => setMostrarInativos(e.target.checked)} />
               Mostrar alunos inativos
             </label>
           </div>

@@ -41,7 +41,7 @@ export default function MeusResultados() {
           <span className="flex items-center gap-3">
             <Avatar nome={aluno.nome} sexo={aluno.sexo} tamanho="lg" />
             <span className="min-w-0">
-              <span className="block truncate">{aluno.nome}</span>
+              <span className="block truncate movel:whitespace-normal">{aluno.nome}</span>
               <span className="mt-0.5 block text-[14px] font-normal tracking-normal text-tinta-suave">
                 {idadeEm(aluno.data_nascimento, hojeIso())} anos · {aluno.sexo === 'F' ? 'Feminino' : 'Masculino'}
                 {(aluno.serie || aluno.turma) && ` · ${[aluno.serie, aluno.turma].filter(Boolean).join(' ')}`}
@@ -101,7 +101,7 @@ function ListaAvaliacoes({ dados }: { dados: MeusDados }) {
         const comFaixas = Object.keys(ref.tabela.faixas).length > 0
         return (
           <Cartao key={a.id} className="overflow-hidden">
-            <div className="flex flex-wrap items-start justify-between gap-3 p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3 p-5 movel:p-4">
               <div>
                 <p className="text-base font-semibold">{data(a.data_avaliacao)}</p>
                 <p className="text-[13px] text-tinta-fraca">{p.idade} anos na data{a.local ? ` · ${a.local}` : ''} · {ref.tabela.titulo}</p>
@@ -116,7 +116,7 @@ function ListaAvaliacoes({ dados }: { dados: MeusDados }) {
               <Alerta tom="aviso" className="mx-5 mb-4">A idade nesta data está fora da faixa das tabelas de referência; os valores aparecem sem classificação.</Alerta>
             )}
             <div className="overflow-x-auto border-t border-borda">
-              <table className="w-full min-w-[520px] text-sm">
+              <table className="tabela-movel w-full min-w-[520px] text-sm">
                 <thead className="bg-elevada text-left text-xs uppercase tracking-wide text-tinta-fraca">
                   <tr>
                     <th className="px-4 py-2.5 font-medium">Item</th>
@@ -132,13 +132,13 @@ function ListaAvaliacoes({ dados }: { dados: MeusDados }) {
                     return (
                       <tr key={c}>
                         <td className="px-4 py-2.5 font-medium">{m.nome}</td>
-                        <td className="num px-4 py-2.5">
+                        <td data-rotulo="Resultado" className="num px-4 py-2.5">
                           {it?.valor != null ? `${numero(it.valor, m.casas_decimais)} ${m.unidade}`
                             : <span className="text-tinta-fraca">{it?.status === 'nao_realizado' ? 'Não realizado' : '—'}</span>}
                         </td>
-                        {comSaude && <td className="px-4 py-2.5"><ChipSaude status={it?.saude?.status} /></td>}
-                        {comDesempenho && <td className="px-4 py-2.5"><ChipDesempenho status={it?.desempenho?.status} /></td>}
-                        {comFaixas && <td className="px-4 py-2.5"><ChipFaixa faixa={it?.faixa} /></td>}
+                        {comSaude && <td data-rotulo="Saúde" className="px-4 py-2.5"><ChipSaude status={it?.saude?.status} /></td>}
+                        {comDesempenho && <td data-rotulo="Desempenho" className="px-4 py-2.5"><ChipDesempenho status={it?.desempenho?.status} /></td>}
+                        {comFaixas && <td data-rotulo="Classificação" className="px-4 py-2.5"><ChipFaixa faixa={it?.faixa} /></td>}
                       </tr>
                     )
                   })}

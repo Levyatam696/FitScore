@@ -80,12 +80,12 @@ export default function AlunoDetalhe() {
   return (
     <div className="animar-entrada">
       <CabecalhoPagina
-        voltar={<Link to="/alunos" className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />Pessoas avaliadas</Link>}
+        voltar={<Link to="/alunos" className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />Pessoas avaliadas</Link>}
         titulo={
           <span className="flex items-center gap-3">
             <Avatar nome={aluno.nome} sexo={aluno.sexo} tamanho="lg" />
             <span className="min-w-0">
-              <span className="block truncate">{aluno.nome}</span>
+              <span className="block truncate movel:whitespace-normal">{aluno.nome}</span>
               <span className="mt-0.5 flex flex-wrap items-center gap-2 text-[14px] font-normal tracking-normal text-tinta-suave">
                 {idade} anos · {aluno.sexo === 'F' ? 'Feminino' : 'Masculino'}
                 {(aluno.serie || aluno.turma) && ` · ${[aluno.serie, aluno.turma].filter(Boolean).join(' ')}`}
@@ -158,7 +158,7 @@ function Historico({ aluno, avs }: { aluno: Aluno; avs: AvaliacaoComContexto[] }
         const p = a.processada
         const r = p?.resumo
         return (
-          <Cartao key={a.avaliacao.id} className="p-5">
+          <Cartao key={a.avaliacao.id} className="p-5 movel:p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-base font-semibold">{data(a.avaliacao.data_avaliacao)}</p>
@@ -181,7 +181,7 @@ function Historico({ aluno, avs }: { aluno: Aluno; avs: AvaliacaoComContexto[] }
             {r && (r.saude_risco || r.saude_saudavel || Object.keys(protocolo(refs, p!.tabela).tabela.saude.criterios).length > 0) && (
               <p className="mt-3 text-[13px] text-tinta-suave">{r.saude_risco ? `${plural(r.saude_risco, 'critério', 'critérios')} de saúde na zona de risco` : r.saude_saudavel ? 'Todos os critérios avaliados na zona saudável' : 'Sem critérios de saúde registrados'}</p>
             )}
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex gap-2 movel:[&>*]:flex-1">
               <Botao variante="secundario" tamanho="sm" onClick={() => navegar(`/avaliacoes/${a.avaliacao.id}`)}>{r?.completa ? 'Ver / editar' : 'Continuar'}</Botao>
               <Botao variante="fantasma" tamanho="sm" icone={<FileText className="size-4" />} onClick={() => navegar(`/avaliacoes/${a.avaliacao.id}/relatorio`)}>Relatório</Botao>
             </div>
@@ -227,7 +227,7 @@ export function Evolucao({ avs }: { avs: AvaliacaoResumida[] }) {
   }), [avs, item])
 
   return (
-    <Cartao className="p-5 sm:p-6">
+    <Cartao className="p-5 sm:p-6 movel:p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h3 className="text-base font-semibold">Evolução de {meta.nome}</h3>
@@ -242,7 +242,8 @@ export function Evolucao({ avs }: { avs: AvaliacaoResumida[] }) {
       </div>
       {pontos.length ? (
         <>
-          <div className="mt-6 h-72">
+          {/* Celular: o gráfico usa a largura do cartão inteira (sem o recuo lateral) e fica um pouco mais baixo. */}
+          <div className="mt-6 h-72 movel:-mx-2 movel:mt-4 movel:h-64">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={pontos} margin={{ top: 12, right: 18, bottom: 0, left: 0 }}>
                 <GradienteArea id="area-evolucao" opacidade={0.18} />
@@ -312,7 +313,7 @@ export function Comparar({ avs }: { avs: AvaliacaoResumida[] }) {
         <Alerta tom="aviso" className="m-4">A avaliação "anterior" é mais recente que a "posterior": a variação está invertida.</Alerta>
       )}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-sm">
+        <table className="tabela-movel w-full min-w-[640px] text-sm">
           <thead className="bg-elevada text-left text-xs uppercase tracking-wide text-tinta-fraca">
             <tr>
               <th className="px-4 py-2.5 font-medium">Item</th>
@@ -325,18 +326,18 @@ export function Comparar({ avs }: { avs: AvaliacaoResumida[] }) {
             {Object.entries(refs.catalogo.itens).filter(([c]) => (A?.processada && c in A.processada.itens) || (B?.processada && c in B.processada.itens)).map(([c, m]) => {
               const ia = A?.processada?.itens[c]
               const ib = B?.processada?.itens[c]
-              const celula = (it?: ItemProcessado) => (
-                <td className="px-4 py-2.5 align-top">
+              const celula = (it: ItemProcessado | undefined, rotulo: string) => (
+                <td data-rotulo={rotulo} className="px-4 py-2.5 align-top">
                   <span className="num">{it?.valor != null ? `${numero(it.valor, m.casas_decimais)} ${m.unidade}` : <span className="text-tinta-fraca">{it?.status === 'nao_realizado' ? 'Não realizado' : '—'}</span>}</span>
-                  <span className="mt-1 flex flex-wrap gap-1"><ChipSaude status={it?.saude?.status} compacto /><ChipDesempenho status={it?.desempenho?.status} /><ChipFaixa faixa={it?.faixa} compacto /></span>
+                  <span className="mt-1 flex flex-wrap gap-1 movel:justify-end"><ChipSaude status={it?.saude?.status} compacto /><ChipDesempenho status={it?.desempenho?.status} /><ChipFaixa faixa={it?.faixa} compacto /></span>
                 </td>
               )
               return (
                 <tr key={c}>
                   <td className="px-4 py-2.5 align-top font-medium">{m.nome}</td>
-                  {celula(ia)}
-                  {celula(ib)}
-                  <td className="px-4 py-2.5 align-top"><Variacao a={ia?.valor} b={ib?.valor} casas={m.casas_decimais} sentido={m.sentido} /></td>
+                  {celula(ia, A ? data(A.avaliacao.data_avaliacao) : '—')}
+                  {celula(ib, B ? data(B.avaliacao.data_avaliacao) : '—')}
+                  <td data-rotulo="Variação" className="px-4 py-2.5 align-top"><Variacao a={ia?.valor} b={ib?.valor} casas={m.casas_decimais} sentido={m.sentido} /></td>
                 </tr>
               )
             })}

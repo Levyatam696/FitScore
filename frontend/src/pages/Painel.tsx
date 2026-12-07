@@ -197,7 +197,7 @@ export default function Painel() {
 
           {/* Atividade + evolução */}
           <div className="escalonar grid gap-4 sm:gap-5 xl:grid-cols-[1.55fr_1fr]">
-            <Cartao className="p-5 sm:p-6">
+            <Cartao className="p-5 sm:p-6 movel:p-4">
               <TituloSecao icone={<Activity />} titulo="Atividade de avaliação"
                 descricao="Avaliações por mês, pela data de aplicação — últimos 12 meses (em vermelho, o mês atual)"
                 acao={<div className="text-right"><p className="numero-destaque text-2xl leading-none">{totalMeses.toLocaleString('pt-BR')}</p><p className="mt-1 text-[11px] text-tinta-fraca">no período</p></div>} />
@@ -225,7 +225,7 @@ export default function Painel() {
               </div>
             </Cartao>
 
-            <Cartao className="flex flex-col p-5 sm:p-6">
+            <Cartao className="flex flex-col p-5 sm:p-6 movel:p-4">
               <TituloSecao icone={<TrendingUp />} titulo="Evolução entre avaliações"
                 descricao="Duas avaliações mais recentes de cada pessoa, nos testes em que maior ou menor é melhor" />
               {evolucao.total ? (
@@ -272,7 +272,7 @@ export default function Painel() {
           <div className="escalonar grid items-start gap-4 sm:gap-5 xl:grid-cols-[1.55fr_1fr]">
             <div className="space-y-4 sm:space-y-5">
               {(temSaude || !faixas.length) && (
-                <Cartao className="p-5 sm:p-6">
+                <Cartao className="p-5 sm:p-6 movel:p-4">
                   <TituloSecao icone={<HeartPulse />} titulo="Saúde — avaliação mais recente de cada pessoa"
                     descricao="Critérios de aptidão física relacionada à saúde do PROESP-Br (6 a 17 anos)" />
                   {temSaude ? (
@@ -281,7 +281,7 @@ export default function Painel() {
                         const total = s.saudavel + s.risco
                         return (
                           <li key={s.codigo}>
-                            <div className="mb-2 flex items-baseline justify-between gap-3 text-[13.5px]">
+                            <div className="mb-2 flex items-baseline justify-between gap-3 text-[13.5px] movel:flex-wrap movel:gap-y-0.5">
                               <span className="font-medium text-tinta">{s.nome}</span>
                               <span className="num shrink-0 text-xs text-tinta-fraca">
                                 {total ? <><b className="font-semibold text-perigo">{s.risco}</b> em risco · <b className="font-semibold text-tinta-suave">{Math.round((s.saudavel / total) * 100)}%</b> saudáveis</> : 'sem dados'}
@@ -301,13 +301,13 @@ export default function Painel() {
               )}
 
               {faixas.length > 0 && (
-                <Cartao className="p-5 sm:p-6">
+                <Cartao className="p-5 sm:p-6 movel:p-4">
                   <TituloSecao icone={<Ruler />} titulo="Indicadores antropométricos — adultos"
                     descricao="Avaliação mais recente de cada pessoa, pelas faixas do protocolo (triagem, não diagnóstico)" />
                   <ul className="mt-5 space-y-4">
                     {faixas.map(f => (
                       <li key={f.codigo}>
-                        <div className="mb-2 flex items-baseline justify-between gap-3 text-[13.5px]">
+                        <div className="mb-2 flex items-baseline justify-between gap-3 text-[13.5px] movel:flex-wrap movel:gap-y-0.5">
                           <span className="font-medium text-tinta">{f.nome}</span>
                           <span className="num shrink-0 text-xs text-tinta-fraca">{plural(f.total, 'pessoa', 'pessoas')}</span>
                         </div>
@@ -328,9 +328,9 @@ export default function Painel() {
             </div>
 
             <div className="space-y-4 sm:space-y-5">
-            <Cartao className="flex flex-col p-5 sm:p-6">
+            <Cartao className="flex flex-col p-5 sm:p-6 movel:p-4">
               <TituloSecao icone={<Timer />} titulo="Continuar avaliações" descricao="Avaliações com itens ainda não registrados"
-                acao={emAndamento.length > 6 ? <Link to="/avaliacoes" className="text-[13px] font-medium text-marca-texto hover:underline">Ver todas</Link> : undefined} />
+                acao={emAndamento.length > 6 ? <Link to="/avaliacoes" className="text-[13px] font-medium text-marca-texto hover:underline movel:-my-2.5 movel:inline-flex movel:min-h-10 movel:items-center">Ver todas</Link> : undefined} />
               {emAndamento.length ? (
                 <ul className="-mx-2 mt-4 space-y-0.5">
                   {emAndamento.slice(0, 6).map(a => {
@@ -364,9 +364,9 @@ export default function Painel() {
               )}
             </Cartao>
 
-            <Cartao className="p-5 sm:p-6">
+            <Cartao className="p-5 sm:p-6 movel:p-4">
               <TituloSecao icone={<ClipboardList />} titulo="Avaliações recentes"
-                acao={avs.length ? <Link to="/avaliacoes" className="text-[13px] font-medium text-marca-texto hover:underline">Ver todas</Link> : undefined} />
+                acao={avs.length ? <Link to="/avaliacoes" className="text-[13px] font-medium text-marca-texto hover:underline movel:-my-2.5 movel:inline-flex movel:min-h-10 movel:items-center">Ver todas</Link> : undefined} />
               {avs.length ? (
                 <ul className="-mx-2 mt-3">
                   {avs.slice(0, 6).map(a => (
@@ -391,7 +391,7 @@ export default function Painel() {
 
           {temDesempenho && (
             <div className="escalonar">
-              <Cartao className="p-5 sm:p-6">
+              <Cartao className="p-5 sm:p-6 movel:p-4">
                 <TituloSecao icone={<Activity />} titulo="Desempenho motor — distribuição por teste"
                   descricao="Avaliação mais recente de cada pessoa, por categoria de percentil (PROESP-Br)" />
                 <ul className="mt-5 grid gap-x-10 gap-y-4 lg:grid-cols-2">

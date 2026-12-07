@@ -63,14 +63,17 @@ export default function Relatorio() {
   }
 
   const Th = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => <th className={`px-3 py-2 text-left font-semibold ${className}`}>{children}</th>
-  const Td = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => <td className={`px-3 py-2 align-middle ${className}`}>{children}</td>
+  // `rotulo`: nome da coluna mostrado na célula quando, no celular, a tabela vira cartões (.tabela-movel).
+  const Td = ({ children, className = '', rotulo }: { children: React.ReactNode; className?: string; rotulo?: string }) => <td data-rotulo={rotulo} className={`px-3 py-2 align-middle ${className}`}>{children}</td>
+  const tabela = 'tabela-movel quebra-evitar mt-2 w-full border-collapse rounded-lg ring-1 ring-borda'
+  const anteriorRotulo = anterior ? `Anterior (${data(anterior.avaliacao.data_avaliacao)})` : ''
   const cab = 'bg-elevada text-[10.5px] uppercase tracking-[0.08em] text-tinta-fraca [print-color-adjust:exact]'
 
   return (
     <div className="animar-entrada">
       <div className="sem-impressao mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Link to={`/avaliacoes/${av.id}`} className="inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />Voltar à avaliação</Link>
-        <div className="flex flex-wrap gap-2">
+        <Link to={`/avaliacoes/${av.id}`} className="inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />Voltar à avaliação</Link>
+        <div className="flex flex-wrap gap-2 movel:[&>*]:flex-1">
           <Botao variante="secundario" icone={<Download className="size-4" />} onClick={baixarPdf} carregando={baixando} disabled={!online || pendenteSync}
             title={!online ? 'Disponível com internet' : pendenteSync ? 'Aguarde a sincronização' : undefined}>Baixar PDF</Botao>
           <Botao icone={<Printer className="size-4" />} onClick={() => window.print()}>Imprimir</Botao>
@@ -83,8 +86,8 @@ export default function Relatorio() {
         </Alerta>
       )}
 
-      <article className="folha mx-auto max-w-[210mm] rounded-2xl bg-superficie p-6 text-[13px] text-tinta shadow-cartao sm:p-10">
-        <header className="flex items-center justify-between gap-4 border-b border-borda pb-5">
+      <article className="folha mx-auto max-w-[210mm] rounded-2xl bg-superficie p-6 text-[13px] text-tinta shadow-cartao sm:p-10 movel:-mx-1 movel:px-4 movel:py-5 movel:text-sm">
+        <header className="flex items-center justify-between gap-4 border-b border-borda pb-5 movel:flex-col movel:items-start movel:gap-3">
           <div className="flex items-center gap-3">
             <Logo className="size-10 [print-color-adjust:exact]" />
             <div>
@@ -92,7 +95,7 @@ export default function Relatorio() {
               <p className="text-xs text-tinta-fraca">Relatório individual de avaliação física</p>
             </div>
           </div>
-          <div className="text-right text-xs text-tinta-suave">
+          <div className="text-right text-xs text-tinta-suave movel:text-left">
             <p>Avaliação de <b className="num text-tinta">{data(av.data_avaliacao)}</b></p>
             <p className="mt-0.5 text-tinta-fraca">{ref.tabela.titulo}</p>
           </div>
@@ -124,14 +127,14 @@ export default function Relatorio() {
         )}
 
         <section className="quebra-evitar mt-6"><h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-tinta before:h-3 before:w-[3px] before:rounded-full before:bg-marca before:[print-color-adjust:exact]">Medidas corporais e índices</h2>
-        <table className="quebra-evitar mt-2 w-full border-collapse overflow-hidden rounded-lg ring-1 ring-borda">
+        <table className={`${tabela} overflow-hidden`}>
           <thead className={cab}><tr><Th>Medida</Th><Th>Resultado</Th>{anterior && <Th>Anterior ({data(anterior.avaliacao.data_avaliacao)})</Th>}</tr></thead>
           <tbody className="divide-y divide-borda">
             {medidas.map(([c, m]) => (
               <tr key={c}>
                 <Td>{m.nome}</Td>
-                <Td className="num font-medium">{valor(p.itens[c], m)}{p.itens[c]?.faixa && p.itens[c].faixa!.status !== 'nao_aplicavel' && <span className="ml-2 inline-block align-middle [print-color-adjust:exact]"><ChipFaixa faixa={p.itens[c].faixa} /></span>}</Td>
-                {anterior && <Td className="num text-tinta-suave">{variacao(c, m)}</Td>}
+                <Td rotulo="Resultado" className="num font-medium">{valor(p.itens[c], m)}{p.itens[c]?.faixa && p.itens[c].faixa!.status !== 'nao_aplicavel' && <span className="ml-2 inline-block align-middle [print-color-adjust:exact] movel:mt-1 movel:max-w-full">{/* no celular o selo desce sob o valor */}<ChipFaixa faixa={p.itens[c].faixa} /></span>}</Td>
+                {anterior && <Td rotulo={anteriorRotulo} className="num text-tinta-suave">{variacao(c, m)}</Td>}
               </tr>
             ))}
           </tbody>
@@ -145,7 +148,7 @@ export default function Relatorio() {
 
         {saude.length > 0 && (<>
         <section className="quebra-evitar mt-6"><h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-tinta before:h-3 before:w-[3px] before:rounded-full before:bg-marca before:[print-color-adjust:exact]">Aptidão física relacionada à saúde</h2>
-        <table className="quebra-evitar mt-2 w-full border-collapse rounded-lg ring-1 ring-borda">
+        <table className={tabela}>
           <thead className={cab}><tr><Th>Critério</Th><Th>Resultado</Th><Th>Ponto de corte</Th><Th>Classificação</Th>{anterior && <Th>Anterior</Th>}</tr></thead>
           <tbody className="divide-y divide-borda">
             {saude.map(([c, m]) => {
@@ -154,10 +157,10 @@ export default function Relatorio() {
               return (
                 <tr key={c}>
                   <Td>{ref.tabela.saude.criterios[c].nome}</Td>
-                  <Td className="num font-medium">{valor(it, m)}</Td>
-                  <Td className="num text-tinta-suave">{s?.corte !== undefined ? `${s.risco_quando === 'acima' ? 'risco >' : 'risco <'} ${numero(s.corte, m.casas_decimais)}` : '—'}</Td>
-                  <Td className="[print-color-adjust:exact]">{s && s.status !== 'nao_aplicavel' ? <ChipSaude status={s.status} /> : '—'}</Td>
-                  {anterior && <Td className="num text-tinta-suave">{variacao(c, m)}</Td>}
+                  <Td rotulo="Resultado" className="num font-medium">{valor(it, m)}</Td>
+                  <Td rotulo="Ponto de corte" className="num text-tinta-suave">{s?.corte !== undefined ? `${s.risco_quando === 'acima' ? 'risco >' : 'risco <'} ${numero(s.corte, m.casas_decimais)}` : '—'}</Td>
+                  <Td rotulo="Classificação" className="[print-color-adjust:exact]">{s && s.status !== 'nao_aplicavel' ? <ChipSaude status={s.status} /> : '—'}</Td>
+                  {anterior && <Td rotulo={anteriorRotulo} className="num text-tinta-suave">{variacao(c, m)}</Td>}
                 </tr>
               )
             })}
@@ -168,18 +171,18 @@ export default function Relatorio() {
 
         {desempenho.length > 0 && (<>
         <section className="quebra-evitar mt-6"><h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-tinta before:h-3 before:w-[3px] before:rounded-full before:bg-marca before:[print-color-adjust:exact]">Desempenho motor</h2>
-        <table className="quebra-evitar mt-2 w-full border-collapse rounded-lg ring-1 ring-borda">
+        <table className={tabela}>
           <thead className={cab}><tr><Th>Teste</Th><Th>Capacidade</Th><Th>Resultado</Th><Th>Classificação</Th>{anterior && <Th>Anterior</Th>}</tr></thead>
           <tbody className="divide-y divide-borda">
             {desempenho.map(([c, m]) => {
               const it = p.itens[c]
               return (
                 <tr key={c}>
-                  <Td>{m.nome}{m.sentido === 'menor_melhor' && <span className="block text-[11px] text-tinta-fraca">menor tempo é melhor</span>}</Td>
-                  <Td className="text-tinta-suave">{m.capacidade}</Td>
-                  <Td className="num font-medium">{valor(it, m)}</Td>
-                  <Td className="[print-color-adjust:exact]">{it?.desempenho && it.desempenho.status !== 'nao_aplicavel' ? <ChipDesempenho status={it.desempenho.status} /> : '—'}</Td>
-                  {anterior && <Td className="num text-tinta-suave">{variacao(c, m)}</Td>}
+                  <Td>{m.nome}{m.sentido === 'menor_melhor' && <span className="block text-[11px] text-tinta-fraca movel:font-normal">menor tempo é melhor</span>}</Td>
+                  <Td rotulo="Capacidade" className="text-tinta-suave">{m.capacidade}</Td>
+                  <Td rotulo="Resultado" className="num font-medium">{valor(it, m)}</Td>
+                  <Td rotulo="Classificação" className="[print-color-adjust:exact]">{it?.desempenho && it.desempenho.status !== 'nao_aplicavel' ? <ChipDesempenho status={it.desempenho.status} /> : '—'}</Td>
+                  {anterior && <Td rotulo={anteriorRotulo} className="num text-tinta-suave">{variacao(c, m)}</Td>}
                 </tr>
               )
             })}
@@ -190,15 +193,15 @@ export default function Relatorio() {
 
         {outrosTestes.length > 0 && (
           <section className="quebra-evitar mt-6"><h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-tinta before:h-3 before:w-[3px] before:rounded-full before:bg-marca before:[print-color-adjust:exact]">Testes físicos</h2>
-          <table className="quebra-evitar mt-2 w-full border-collapse rounded-lg ring-1 ring-borda">
+          <table className={tabela}>
             <thead className={cab}><tr><Th>Teste</Th><Th>Capacidade</Th><Th>Resultado</Th>{anterior && <Th>Anterior</Th>}</tr></thead>
             <tbody className="divide-y divide-borda">
               {outrosTestes.map(([c, m]) => (
                 <tr key={c}>
-                  <Td>{m.nome}{m.sentido === 'menor_melhor' && <span className="block text-[11px] text-tinta-fraca">menor tempo é melhor</span>}</Td>
-                  <Td className="text-tinta-suave">{m.capacidade}</Td>
-                  <Td className="num font-medium">{valor(p.itens[c], m)}</Td>
-                  {anterior && <Td className="num text-tinta-suave">{variacao(c, m)}</Td>}
+                  <Td>{m.nome}{m.sentido === 'menor_melhor' && <span className="block text-[11px] text-tinta-fraca movel:font-normal">menor tempo é melhor</span>}</Td>
+                  <Td rotulo="Capacidade" className="text-tinta-suave">{m.capacidade}</Td>
+                  <Td rotulo="Resultado" className="num font-medium">{valor(p.itens[c], m)}</Td>
+                  {anterior && <Td rotulo={anteriorRotulo} className="num text-tinta-suave">{variacao(c, m)}</Td>}
                 </tr>
               ))}
             </tbody>
@@ -234,7 +237,7 @@ export default function Relatorio() {
           {' '}{p.idade < 18
             ? 'Documento com dados pessoais de criança/adolescente: compartilhe apenas com o(a) avaliado(a), responsáveis e equipe responsável (LGPD).'
             : 'Documento com dados pessoais: compartilhe apenas com a pessoa avaliada e a equipe responsável (LGPD).'}
-          <span className="float-right">Gerado em {new Date().toLocaleDateString('pt-BR')}</span>
+          <span className="float-right movel:float-none movel:mt-1 movel:block">Gerado em {new Date().toLocaleDateString('pt-BR')}</span>
         </footer>
       </article>
     </div>

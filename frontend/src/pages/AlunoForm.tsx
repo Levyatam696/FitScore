@@ -133,7 +133,7 @@ export default function AlunoForm() {
   return (
     <form className="animar-entrada mx-auto max-w-3xl" onSubmit={enviar} noValidate>
       <CabecalhoPagina
-        voltar={<Link to={id ? `/alunos/${id}` : '/alunos'} className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />Voltar</Link>}
+        voltar={<Link to={id ? `/alunos/${id}` : '/alunos'} className="mb-2 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />Voltar</Link>}
         titulo={id ? (escolar ? 'Editar aluno' : 'Editar cadastro') : (escolar ? 'Novo aluno' : 'Nova pessoa avaliada')}
         subtitulo="Os dados ficam salvos neste aparelho e são enviados ao servidor quando houver internet."
       />
@@ -187,12 +187,13 @@ export default function AlunoForm() {
         {f.praticas_esportivas.length ? (
           <ul className="mt-4 space-y-3">
             {f.praticas_esportivas.map((p, i) => (
-              <li key={i} className="grid gap-3 rounded-xl bg-elevada p-3 ring-1 ring-borda sm:grid-cols-[1.5fr_1fr_1fr_1fr_auto] sm:items-start">
-                <Campo rotulo="Modalidade" placeholder="Ex.: Futsal" value={p.modalidade} onChange={e => setPratica(i, 'modalidade', e.target.value)} erro={erros[`p${i}.modalidade`]} maxLength={80} />
+              // Celular: modalidade e lixeira na 1ª linha; os três números lado a lado na 2ª.
+              <li key={i} className="grid gap-3 rounded-xl bg-elevada p-3 ring-1 ring-borda sm:grid-cols-[1.5fr_1fr_1fr_1fr_auto] sm:items-start movel:grid-cols-3 movel:gap-2.5">
+                <Campo className="movel:-order-2 movel:col-span-2" rotulo="Modalidade" placeholder="Ex.: Futsal" value={p.modalidade} onChange={e => setPratica(i, 'modalidade', e.target.value)} erro={erros[`p${i}.modalidade`]} maxLength={80} />
                 <Campo rotulo="Vezes/semana" inputMode="numeric" value={p.frequencia_semanal} onChange={e => setPratica(i, 'frequencia_semanal', e.target.value)} erro={erros[`p${i}.frequencia_semanal`]} />
                 <Campo rotulo="Min/sessão" inputMode="numeric" value={p.duracao_minutos} onChange={e => setPratica(i, 'duracao_minutos', e.target.value)} erro={erros[`p${i}.duracao_minutos`]} />
                 <Campo rotulo="Há (meses)" inputMode="numeric" value={p.tempo_pratica_meses} onChange={e => setPratica(i, 'tempo_pratica_meses', e.target.value)} erro={erros[`p${i}.tempo_pratica_meses`]} />
-                <Botao variante="fantasma" tamanho="sm" className="sm:mt-7" aria-label="Remover prática" icone={<Trash2 className="size-4" />}
+                <Botao variante="fantasma" tamanho="sm" className="sm:mt-7 movel:-order-1 movel:mt-[26px] movel:justify-self-end" aria-label="Remover prática" icone={<Trash2 className="size-4" />}
                   onClick={() => set('praticas_esportivas', f.praticas_esportivas.filter((_, j) => j !== i))} />
               </li>
             ))}
@@ -213,7 +214,7 @@ export default function AlunoForm() {
         {id && <Interruptor marcado={f.ativo} aoMudar={v => set('ativo', v)} rotulo="Cadastro ativo" descricao="Cadastros inativos não aparecem nas listas por padrão, mas o histórico é mantido." />}
       </Cartao>
 
-      <div className="sticky bottom-20 z-10 mt-6 flex justify-end gap-2 rounded-2xl bg-fundo/80 py-3 backdrop-blur lg:bottom-0">
+      <div className="sticky bottom-20 z-10 mt-6 flex justify-end gap-2 rounded-2xl bg-fundo/80 py-3 backdrop-blur lg:bottom-0 movel:bottom-[calc(4.5rem+env(safe-area-inset-bottom))] movel:[&>*]:flex-1">
         <Botao variante="secundario" onClick={() => navegar(-1)}>Cancelar</Botao>
         <Botao type="submit" carregando={enviando}>{id ? 'Salvar alterações' : 'Cadastrar'}</Botao>
       </div>

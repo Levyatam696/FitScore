@@ -27,7 +27,7 @@ export function IndicadorSync({ compacto }: { compacto?: boolean }) {
     <Link
       to="/sincronizacao"
       title={`Última sincronização: ${relativo(est.ultimaSync)}${est.ultimoErro ? ` — ${est.ultimoErro}` : ''}`}
-      className={clsx('inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium ring-1 ring-inset transition-[filter,background-color] duration-150 hover:brightness-125', tons[tom])}
+      className={clsx('inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium ring-1 ring-inset transition-[filter,background-color] duration-150 hover:brightness-125 movel:h-10 movel:min-w-10 movel:justify-center', tons[tom])}
       aria-live="polite"
     >
       {icone}

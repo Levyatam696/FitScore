@@ -1,0 +1,34 @@
+// Deploy do frontend do FitScore na Cloudflare (Workers + Static Assets).
+// Publicar:  cd frontend && npm run deploy      (o build roda antes, automaticamente)
+// Detalhes:  docs/operacao.md → "Cloudflare"
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fitscore",
+  "compatibility_date": "2026-12-01",
+
+  // Worker mínimo: só atende /api/* (repassa ao backend FastAPI). Todo o resto é arquivo estático.
+  "main": "worker/index.ts",
+
+  // `wrangler deploy` compila antes de publicar: nunca envia o código-fonte (.tsx), só o resultado do Vite.
+  "build": {
+    "command": "npm run build"
+  },
+
+  "assets": {
+    // Saída do `vite build`. Só esta pasta é publicada.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Rotas do React Router (/alunos/123, /avaliacoes/nova…) abrem o index.html em vez de 404.
+    "not_found_handling": "single-page-application",
+    // /api/* vai sempre ao Worker, nunca ao index.html da SPA.
+    "run_worker_first": ["/api/*"]
+  },
+
+  "vars": {
+    // Endereço HTTPS público do backend FastAPI (ex.: "https://api.fitscore.exemplo.br"), sem barra no fim.
+    // Vazio = sem backend: a API responde 503 e o app mostra "Sem conexão com o servidor".
+    "FITSCORE_API_ORIGIN": ""
+  },
+
+  "observability": { "enabled": true }
+}

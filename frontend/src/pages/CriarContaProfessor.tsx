@@ -45,7 +45,7 @@ export default function CriarContaProfessor() {
   return (
     <div className="flex min-h-dvh items-start justify-center px-5 py-10 sm:items-center">
       <div className="w-full max-w-md">
-        <Link to="/entrar" className="mb-6 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta"><ArrowLeft className="size-4" />Voltar para entrar</Link>
+        <Link to="/entrar" className="mb-6 inline-flex items-center gap-1 text-sm text-tinta-suave hover:text-tinta movel:-ml-1 movel:min-h-10 movel:pl-1 movel:pr-2"><ArrowLeft className="size-4" />Voltar para entrar</Link>
         <div className="mb-6 flex items-center gap-3">
           <Logo className="size-10" />
           <span className="text-xl font-bold tracking-tight">FitScore</span>
