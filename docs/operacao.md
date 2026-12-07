@@ -39,6 +39,41 @@ No Windows Server, o Uvicorn pode ser registrado como serviço (ex.: NSSM) chama
 Um único processo é suficiente para uma escola. Para mais processos (`--workers N`) use PostgreSQL: o SQLite aceita
 um escritor por vez.
 
+### Cloudflare (frontend) + servidor próprio (API)
+
+A Cloudflare publica só o **frontend compilado** (`frontend/dist`). O backend (FastAPI + banco) **não roda na
+Cloudflare** e continua num servidor próprio, com HTTPS. Um Worker mínimo (`frontend/worker/index.ts`) repassa
+`/api/*` a esse servidor, então o navegador fala com uma única origem — sem CORS e sem mudar o app.
+
+| Arquivo | Papel |
+|---|---|
+| `wrangler.jsonc` (raiz) | build (instala e roda `npm run build` em `frontend/`), pasta publicada (`frontend/dist`), fallback de SPA, `/api/*` → Worker, `FITSCORE_API_ORIGIN` |
+| `frontend/worker/index.ts` | repassa `/api/*` ao backend (com o IP real do usuário); sem backend configurado responde 503 |
+| `frontend/public/_headers` | mesmos cabeçalhos de segurança e cache que o backend aplica quando ele serve o app |
+
+1. Publique o backend com HTTPS num endereço próprio (ex.: `https://api.fitscore.exemplo.br`), como na seção
+   anterior — ou com um *Cloudflare Tunnel* (`cloudflared`) apontando para `http://127.0.0.1:8000`, sem abrir portas.
+   Inicie o Uvicorn com `--proxy-headers --forwarded-allow-ips="*"` **apenas se** o servidor só aceitar conexões
+   vindas da Cloudflare/túnel; assim o limite de tentativas de login e a auditoria registram o IP real do usuário.
+2. Em `wrangler.jsonc` (raiz), preencha `vars.FITSCORE_API_ORIGIN` com esse endereço (sem barra no fim) — ou
+   defina a variável no painel do Worker (*Settings → Variables*).
+3. Publique **a partir da raiz do repositório** (a primeira vez pede login na conta Cloudflare):
+
+   ```bash
+   npx wrangler login       # só na primeira vez
+   npx wrangler deploy      # instala dependências, roda "npm run build" em frontend/ e publica frontend/dist
+   ```
+
+   O mesmo, de dentro de `frontend/`: `npm run deploy`. `npm run deploy:teste` faz tudo menos publicar (confere
+   build e configuração). `npx wrangler dev` (na raiz) roda o mesmo Worker localmente em `http://127.0.0.1:8787`
+   (use `--var FITSCORE_API_ORIGIN:http://127.0.0.1:8000` para apontar para o backend local).
+
+   Sinal de configuração errada: o log do deploy mostra "Build command: None" ou envia arquivos `.tsx`. Isso acontece
+   quando o Wrangler roda numa pasta sem `wrangler.jsonc` e tenta adivinhar o projeto — o site fica em branco.
+
+**Deploy pelo Git (Workers Builds):** em *Settings → Build*, deixe **Root directory** na raiz (`/`), **Build command**
+vazio (o `wrangler.jsonc` já instala e compila) e **Deploy command** `npx wrangler deploy`.
+
 ### Uso na rede local (sem internet)
 
 `scripts\iniciar.ps1 -Rede` aceita conexões de outros aparelhos da rede. Para o modo offline funcionar nesses aparelhos

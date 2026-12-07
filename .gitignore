@@ -24,6 +24,8 @@ dist/
 *.tsbuildinfo
 playwright-report/
 test-results/
+.wrangler/
+.dev.vars
 
 # Editores / sistema
 .vscode/*

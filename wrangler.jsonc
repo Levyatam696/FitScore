@@ -1,22 +1,25 @@
-// Deploy do frontend do FitScore na Cloudflare (Workers + Static Assets).
-// Publicar:  cd frontend && npm run deploy      (o build roda antes, automaticamente)
+// Deploy do FitScore na Cloudflare (Workers + Static Assets).
+// Fica na RAIZ do repositório: `npx wrangler deploy` (aqui ou pelo deploy automático do Git) sempre encontra esta
+// configuração. Sem ela, o Wrangler "adivinha" o projeto e publica o código-fonte (.tsx) → tela branca.
+// Publicar:  npx wrangler deploy        (na raiz)   ou   cd frontend && npm run deploy
 // Detalhes:  docs/operacao.md → "Cloudflare"
 {
-  "$schema": "./node_modules/wrangler/config-schema.json",
+  "$schema": "./frontend/node_modules/wrangler/config-schema.json",
   "name": "fitscore",
   "compatibility_date": "2026-12-01",
 
   // Worker mínimo: só atende /api/* (repassa ao backend FastAPI). Todo o resto é arquivo estático.
-  "main": "worker/index.ts",
+  "main": "frontend/worker/index.ts",
 
-  // `wrangler deploy` compila antes de publicar: nunca envia o código-fonte (.tsx), só o resultado do Vite.
+  // Roda antes de publicar: instala as dependências do frontend (rápido se já instaladas) e compila com o Vite.
+  // Só o resultado (frontend/dist) é enviado — nunca o código-fonte.
   "build": {
-    "command": "npm run build"
+    "command": "npm --prefix frontend install --no-audit --no-fund && npm --prefix frontend run build"
   },
 
   "assets": {
     // Saída do `vite build`. Só esta pasta é publicada.
-    "directory": "./dist",
+    "directory": "./frontend/dist",
     "binding": "ASSETS",
     // Rotas do React Router (/alunos/123, /avaliacoes/nova…) abrem o index.html em vez de 404.
     "not_found_handling": "single-page-application",

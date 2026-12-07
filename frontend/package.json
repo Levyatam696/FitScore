@@ -10,7 +10,9 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "deploy": "wrangler deploy --config ../wrangler.jsonc",
+    "deploy:teste": "wrangler deploy --config ../wrangler.jsonc --dry-run --outdir .wrangler/teste"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
@@ -25,8 +27,12 @@
     "sonner": "^2.0.8"
   },
   "overrides": {
-    "workbox-build": { "glob": "^15.0.2" },
-    "glob": { "minimatch": "^11.0.10" }
+    "workbox-build": {
+      "glob": "^15.0.2"
+    },
+    "glob": {
+      "minimatch": "^11.0.10"
+    }
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
@@ -40,6 +46,7 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.171.1"
   }
 }
