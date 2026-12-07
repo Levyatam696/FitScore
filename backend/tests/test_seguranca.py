@@ -116,3 +116,20 @@ def test_referencias_publicas_com_etag(client):
     assert corpo["tabela"]["id"] == "proesp-br-2021" and "corrida_20m" in corpo["catalogo"]["itens"]
     r2 = client.get("/api/referencias", headers={"If-None-Match": r.headers["etag"]})
     assert r2.status_code == 304
+
+
+def test_segredo_do_proxy_bloqueia_acesso_direto(settings):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    settings.proxy_segredo = "segredo-do-worker-" + "y" * 30
+    app = create_app(settings)
+    with TestClient(app) as c:
+        criar_usuario(app, "prof@fitscore.example.com")
+        corpo = {"email": "prof@fitscore.example.com", "senha": SENHA}
+        assert c.get("/api/saude").status_code == 200  # verificação de disponibilidade do provedor continua livre
+        assert c.post("/api/auth/login", json=corpo).status_code == 403
+        assert c.post("/api/auth/login", json=corpo, headers={"X-FitScore-Proxy": "errado"}).status_code == 403
+        ok = c.post("/api/auth/login", json=corpo, headers={"X-FitScore-Proxy": settings.proxy_segredo})
+        assert ok.status_code == 200

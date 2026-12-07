@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     backup_dir: Path = RAIZ_PROJETO / "data" / "backups"
     backup_retencao: int = 14
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # Quando definido, a API só atende requisições que tragam este valor no cabeçalho X-FitScore-Proxy
+    # (enviado pelo Worker da Cloudflare). Impede o uso direto do endereço do servidor na nuvem.
+    proxy_segredo: str = ""
     login_max_tentativas: int = 5
     login_bloqueio_minutos: int = 15
     admin_email: str | None = None

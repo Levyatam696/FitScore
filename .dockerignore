@@ -1,0 +1,11 @@
+# Só backend/ e reference/ entram na imagem (ver Dockerfile).
+**
+!backend/
+!reference/
+backend/.venv/
+backend/tests/
+backend/.ruff_cache/
+backend/.pytest_cache/
+**/__pycache__/
+**/*.db
+**/.env

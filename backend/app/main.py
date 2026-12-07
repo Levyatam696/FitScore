@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import hmac
 import logging
 from contextlib import asynccontextmanager
 from datetime import timedelta
@@ -108,6 +109,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.middleware("http")
     async def cabecalhos_seguranca(request: Request, call_next):
+        caminho = request.url.path
+        if settings.proxy_segredo and caminho.startswith("/api/") and caminho != "/api/saude":
+            # Só o Worker conhece o segredo; sem ele, quem chamasse o servidor direto poderia forjar
+            # X-Forwarded-For e escapar do limite de tentativas de login.
+            recebido = request.headers.get("X-FitScore-Proxy", "")
+            if not hmac.compare_digest(recebido.encode(), settings.proxy_segredo.encode()):
+                return JSONResponse({"detail": "Acesso direto ao servidor não permitido."}, status_code=403,
+                                    headers={"Cache-Control": "no-store"})
         resposta = await call_next(request)
         resposta.headers.setdefault("X-Content-Type-Options", "nosniff")
         resposta.headers.setdefault("Referrer-Policy", "no-referrer")

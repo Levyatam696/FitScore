@@ -11,6 +11,8 @@ interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
   /** Origem HTTPS do backend, sem barra no fim. Ex.: https://api.fitscore.exemplo.br */
   FITSCORE_API_ORIGIN?: string
+  /** Segredo compartilhado com o backend (FITSCORE_PROXY_SEGREDO). Cadastre como "Secret" no painel, nunca no repositório. */
+  FITSCORE_PROXY_SEGREDO?: string
 }
 
 function erroJson(status: number, detail: string): Response {
@@ -31,11 +33,15 @@ export default {
 
     const destino = new URL(url.pathname + url.search, origem)
     const cabecalhos = new Headers(request.headers)
+    cabecalhos.delete('Host') // o servidor na nuvem escolhe o app pelo próprio endereço, não pelo do Worker
     // IP real do usuário: o backend usa a origem para limitar tentativas de login e registrar a auditoria.
     const ip = request.headers.get('CF-Connecting-IP')
     if (ip) cabecalhos.set('X-Forwarded-For', ip)
     cabecalhos.set('X-Forwarded-Proto', 'https')
     cabecalhos.set('X-Forwarded-Host', url.host)
+    // Prova ao backend que a requisição passou por este Worker (o valor vindo do navegador é descartado).
+    cabecalhos.delete('X-FitScore-Proxy')
+    if (env.FITSCORE_PROXY_SEGREDO) cabecalhos.set('X-FitScore-Proxy', env.FITSCORE_PROXY_SEGREDO)
 
     try {
       return await fetch(destino, {

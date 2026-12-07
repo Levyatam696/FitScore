@@ -74,6 +74,36 @@ Cloudflare** e continua num servidor próprio, com HTTPS. Um Worker mínimo (`fr
 **Deploy pelo Git (Workers Builds):** em *Settings → Build*, deixe **Root directory** na raiz (`/`), **Build command**
 vazio (o `wrangler.jsonc` já instala e compila) e **Deploy command** `npx wrangler deploy`.
 
+#### Backend num servidor na nuvem (Railway, Render, Fly.io…)
+
+O `Dockerfile` da raiz empacota só o backend e as tabelas de referência (`reference/`), já em modo produção.
+O banco SQLite e as cópias de segurança ficam em `/data`, que **precisa** ser um volume/disco persistente — sem
+ele, os dados somem a cada publicação. `railway.json` configura o Railway (Dockerfile + verificação em `/api/saude`).
+
+Variáveis do servidor:
+
+| Variável | Valor |
+|---|---|
+| `FITSCORE_SECRET_KEY` | 48+ caracteres aleatórios (`python -c "import secrets; print(secrets.token_urlsafe(48))"`) |
+| `FITSCORE_PROXY_SEGREDO` | outro valor aleatório; o **mesmo** cadastrado como *Secret* no Worker |
+| `FITSCORE_ADMIN_EMAIL`, `FITSCORE_ADMIN_SENHA` | opcional, só na primeira inicialização (cria o administrador); apague depois |
+
+Com `FITSCORE_PROXY_SEGREDO`, a API só atende o Worker (que envia o cabeçalho `X-FitScore-Proxy`); acesso direto ao
+endereço do servidor recebe 403 — exceto `/api/saude`. Isso também torna confiável o IP do usuário repassado pelo
+Worker (limite de tentativas de login e auditoria).
+
+Passos no Railway:
+
+1. *New Project → Deploy from GitHub repo* → escolha o repositório. Ele detecta o `Dockerfile`.
+2. No serviço: *Settings → Volumes → Add Volume* com **Mount path** `/data`.
+3. *Variables*: as da tabela acima.
+4. *Settings → Networking → Generate Domain* (porta `8000`). Confira `https://<endereço>/api/saude`.
+5. Em `wrangler.jsonc`, `FITSCORE_API_ORIGIN` = esse endereço (sem barra no fim); no painel do Worker,
+   *Settings → Variables and Secrets → Add → Type: Secret*, nome `FITSCORE_PROXY_SEGREDO`. Faça commit e push.
+
+As cópias automáticas ficam no mesmo volume que o banco: ative também os backups de volume do provedor, se houver,
+e exporte periodicamente os dados (*Administração → Sistema → exportar avaliações*).
+
 ### Uso na rede local (sem internet)
 
 `scripts\iniciar.ps1 -Rede` aceita conexões de outros aparelhos da rede. Para o modo offline funcionar nesses aparelhos
